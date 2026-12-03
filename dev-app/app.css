@@ -6,3 +6,19 @@ html {
 main {
   min-height: 100vh;
 }
+
+/* size and position of the cookie consent button injected by Google Tag Manager in the apps */
+.cookie-button {
+  position: fixed;
+  bottom: 15px;
+  left: 15px;
+  z-index: 1050;
+  width: 46px;
+  height: 46px;
+}
+
+/* keeps the page content clear of the cookie consent button, like the als-footer */
+.cookie-space-x {
+  padding-left: var(--als-cookie-space);
+  padding-right: var(--als-cookie-space);
+}

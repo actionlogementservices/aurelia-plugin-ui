@@ -345,13 +345,18 @@ The attributes are read once (`one-time` binding):
 
 | Attribute | Role | Possible values | Default value |
 |---|---|---|---|
-| `links` | Links of the footer | Array of `{ text, url }` | `[]` |
-| `type` | Footer variant | `default` or `compact` | `default` |
+| `links` | Links of the footer, in the order of the array, before the accessibility link which always comes last | Array of `{ text, url }` | `[]` |
+| `type` | Footer variant: `default` shows the social media links and the links with the copyright in a second band, `compact` the links on a single line next to the logo in a single band | `default` or `compact` | `default` |
 | `logo-url` | URL of the logo link | Any URL | `https://www.actionlogement.fr/entreprise` |
 | `accessibility-text` | Text of the accessibility conformity link | Any string | `Accessibilité : non conforme` |
 | `accessibility-url` | URL of the accessibility conformity link | Any URL | `https://www.actionlogement.fr/schema-pluriannuel-accessibilite-numerique` |
 | `hide-social-media-links` | Hides the social media links | `true` or `false` | `false` |
 | `youtube-url`, `twitter-url`, `linkedin-url` | URLs of the social media pages | Any URL | Action Logement pages |
+
+The footer starts `76px` from the left of the screen and its top band is at least `76px` high, so that the cookie
+consent button injected by Google Tag Manager (`46px` x `46px`, `15px` from the left and the bottom) hides none of its
+content. This space comes from the `--als-cookie-space` CSS variable of the theme (`76px`, Sass `$als-cookie-space`),
+that an app can also use to keep its own content clear of the button, or reduce if it has no such button.
 
 ### `als-user-menu`
 

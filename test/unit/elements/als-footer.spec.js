@@ -38,7 +38,7 @@ describe('als-footer', () => {
 
   afterEach(() => component.dispose());
 
-  test('default: the logo, the social media links, then the accessibility and the custom links in a navigation', async () => {
+  test('default: the logo, the social media links, then the custom links and the accessibility link last in a navigation', async () => {
     await render();
     expect(describeLinks('als-footer a:not(nav a)')).toEqual([
       {
@@ -56,26 +56,38 @@ describe('als-footer', () => {
       'Navigation du pied de page'
     );
     expect(describeLinks('als-footer nav a')).toEqual([
+      { name: 'Contact (ouvre dans un nouvel onglet)', href: 'https://example.fr/contact' },
+      { name: 'Qui sommes-nous ? (ouvre dans un nouvel onglet)', href: 'https://example.fr/qui' },
       {
         name: 'Accessibilité : non conforme (ouvre dans un nouvel onglet)',
         href: 'https://www.actionlogement.fr/schema-pluriannuel-accessibilite-numerique'
-      },
-      { name: 'Contact (ouvre dans un nouvel onglet)', href: 'https://example.fr/contact' },
-      { name: 'Qui sommes-nous ? (ouvre dans un nouvel onglet)', href: 'https://example.fr/qui' }
+      }
     ]);
   });
 
-  test('compact: the logo, the accessibility and the custom links, without social media links nor navigation', async () => {
+  test('compact: the logo, then the custom links and the accessibility link last in a navigation, in reading order, without social media links nor copyright', async () => {
     await render('type="compact"');
     expect(document.querySelector('als-footer footer').classList).toContain('compact');
-    expect(document.querySelector('als-footer nav')).toBeNull();
     expect(document.querySelector('als-footer .social-media-icon')).toBeNull();
-    expect(describeLinks().map(link => link.name)).toEqual([
-      logoName,
-      'Accessibilité : non conforme (ouvre dans un nouvel onglet)',
+    expect(document.querySelector('als-footer hr')).toBeNull();
+    expect(document.querySelector('als-footer nav').textContent).not.toContain('Action Logement');
+    expect(describeLinks('als-footer a:not(nav a)').map(link => link.name)).toEqual([logoName]);
+    expect(describeLinks('als-footer nav a').map(link => link.name)).toEqual([
       'Contact (ouvre dans un nouvel onglet)',
-      'Qui sommes-nous ? (ouvre dans un nouvel onglet)'
+      'Qui sommes-nous ? (ouvre dans un nouvel onglet)',
+      'Accessibilité : non conforme (ouvre dans un nouvel onglet)'
     ]);
+  });
+
+  test('separates the links, without a separator when there is only the accessibility link', async () => {
+    await render();
+    expect(document.querySelectorAll('als-footer .links .vr')).toHaveLength(2);
+    component.dispose();
+    component = StageComponent.withResources([PLATFORM.moduleName('elements/als-footer/als-footer')]).inView(
+      '<als-footer></als-footer>'
+    );
+    await component.create(bootstrap);
+    expect(document.querySelectorAll('als-footer .links .vr')).toHaveLength(0);
   });
 
   test.each(['default', 'compact'])(
@@ -134,11 +146,11 @@ describe('als-footer', () => {
       'https://in.fr',
       'https://x.fr',
       'https://yt.fr',
-      'https://a11y.fr',
       'https://example.fr/contact',
-      'https://example.fr/qui'
+      'https://example.fr/qui',
+      'https://a11y.fr'
     ]);
-    expect(document.querySelector('als-footer nav a').textContent.trim()).toBe(
+    expect(document.querySelector('als-footer nav a:last-child').textContent.trim()).toBe(
       'Accessibilité : partiellement conforme'
     );
   });
