@@ -11,10 +11,10 @@
       <als-user-menu initials="UA" items.bind="userMenuItems"></als-user-menu>
     </header>
 
-    <div class="flex-grow-1 p-4">
+    <div class="flex-grow-1 py-4 cookie-space-x">
       <breadcrumbs></breadcrumbs>
       <h1>Page content</h1>
-      <form ref="form" novalidate class="container-fluid" submit.trigger="handleSubmit()">
+      <form ref="form" novalidate class="container-fluid gx-0" submit.trigger="handleSubmit()">
         <div class="row">
           <div class="col">
             <als-field label="Nom" required="true">
@@ -281,6 +281,7 @@
       </form>
     </div>
 
+    <als-footer type="compact" links.bind="footerLinks"></als-footer>
     <als-footer links.bind="footerLinks"></als-footer>
   </div>
 </template>
