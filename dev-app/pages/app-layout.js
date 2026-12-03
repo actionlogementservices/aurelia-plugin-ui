@@ -29,8 +29,10 @@ export class AppLayout {
   ];
 
   footerLinks = [
-    { text: 'Qui sommes-nous', url: 'https://example.com' },
-    { text: 'Contact', url: 'https://example.com/contact' }
+    { text: 'Mentions légales', url: 'https://example.com/mentions-legales' },
+    { text: 'Politique des cookies', url: 'https://example.com/cookies' },
+    { text: "Conditions générales d'utilisation", url: 'https://example.com/cgu' },
+    { text: 'Qui sommes-nous ?', url: 'https://example.com/qui-sommes-nous' }
   ];
 
   yearOptions = Array.from({ length: 11 }, (_, i) => ({ label: `Année ${2017 + i}`, value: 2017 + i }));
