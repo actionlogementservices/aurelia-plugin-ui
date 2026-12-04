@@ -1,10 +1,12 @@
+/* the left space is kept clear of the cookie consent button, unless --als-footer-padding-start, set by the app when the
+   button is elsewhere (e.g. over a side menu), reduces it */
 .als-footer {
   .social-media-container {
     /* clear of the cookie consent button, which then sits in the middle of the footer */
     min-height: var(--als-cookie-space);
     background-color: var(--bs-neutral-50);
     color: var(--bs-primary);
-    padding-left: var(--als-cookie-space);
+    padding-left: var(--als-footer-padding-start, var(--als-cookie-space));
     padding-right: 2rem;
 
     @media (min-width: 768px) {
@@ -37,7 +39,7 @@
     background-color: var(--bs-primary);
     color: var(--bs-white);
     font-size: 0.75rem;
-    padding: 1.5rem 2rem 1.5rem var(--als-cookie-space);
+    padding: 1.5rem 2rem 1.5rem var(--als-footer-padding-start, var(--als-cookie-space));
 
     @media (min-width: 768px) {
       padding-right: 4rem;
