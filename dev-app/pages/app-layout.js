@@ -28,6 +28,33 @@ export class AppLayout {
     { label: 'Déconnexion', icon: 'bi-x-circle', click: () => console.log('Déconnexion') }
   ];
 
+  sideMenuItems = [
+    {
+      label: "Informations de l'entreprise",
+      icon: 'bi bi-briefcase',
+      click: () => this.selectPage(0),
+      active: true
+    },
+    { label: 'Mes besoins en recrutement', icon: 'bi bi-people', click: () => this.selectPage(1) },
+    {
+      label: 'Mes besoins en logement',
+      icon: 'bi bi-house-gear',
+      children: [
+        { label: 'Logement temporaire', click: () => this.selectPage(2, 0) },
+        { label: 'Logement durable', click: () => this.selectPage(2, 1) }
+      ]
+    },
+    { label: 'Mes besoins en communication', icon: 'bi bi-qr-code', click: () => this.selectPage(3) },
+    {
+      label: 'Mieux connaître votre politique sociale',
+      icon: 'bi bi-megaphone',
+      click: () => this.selectPage(4)
+    },
+    { label: 'Mieux connaître vos salariés', icon: 'bi bi-chat', href: '#salaries' },
+    // without icon: its initials (Do) in the collapsed menu
+    { label: 'Documents utiles', click: () => this.selectPage(6) }
+  ];
+
   footerLinks = [
     { text: 'Mentions légales', url: 'https://example.com/mentions-legales' },
     { text: 'Politique des cookies', url: 'https://example.com/cookies' },
@@ -173,6 +200,18 @@ export class AppLayout {
 
   deactivate() {
     this.startDateSubscription.dispose();
+  }
+
+  /**
+   * Marks the selected item of the side menu as the current page.
+   * @param {number} index index of the item
+   * @param {number} [childIndex] index of the item of its sub menu
+   */
+  selectPage(index, childIndex) {
+    for (const [i, item] of this.sideMenuItems.entries()) {
+      item.active = i === index && childIndex === undefined;
+      item.children?.forEach((child, j) => (child.active = i === index && j === childIndex));
+    }
   }
 
   /** Fills the form with valid values, then validates it to clear the displayed errors. */

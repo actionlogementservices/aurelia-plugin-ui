@@ -14,6 +14,7 @@
 | [`als-pre-login`](#als-pre-login) | Landing page before authentication | [AlsPreLogin](../src-layouts-als-pre-login_als-pre-login.md) |
 | [`als-footer`](#als-footer) | Action Logement footer | [AlsFooter](../src-elements-als-footer_als-footer.md) |
 | [`als-user-menu`](#als-user-menu) | User initials and account actions menu | [AlsUserMenu](../src-elements-als-user-menu_als-user-menu.md) |
+| [`als-side-menu`](#als-side-menu) | Navigation menu beside the page content, with sub menus | [AlsSideMenu](../src-elements-als-side-menu_als-side-menu.md) |
 | [`breadcrumbs`](#breadcrumbs) | Breadcrumbs of the current route | [Breadcrumbs](../src-elements-breadcrumbs_breadcrumbs.md) |
 | [`environment-ribbon`](#environment-ribbon) | Ribbon displaying the current environment | [EnvironmentRibbon](../src-elements-environment-ribbon_environment-ribbon.md) |
 | [`loading-indicator`](#loading-indicator) | Progress bar displayed while loading | [LoadingIndicator](../src-elements-loading-indicator_loading-indicator.md) |
@@ -382,6 +383,77 @@ userMenuItems = [
 | `initials` | Initials displayed in the avatar | Any string | `''` |
 | `label` | Label displayed below the avatar | Any string | `Mon compte` |
 | `items` | Menu items, `icon` being a bootstrap-icons class | Array of `{ label, icon?, href?, click? }` | `[]` |
+
+### `als-side-menu`
+
+Navigation menu displayed beside the page content, which it never covers: it is a column of the page layout, kept in
+view while the page scrolls (`position: sticky`). Each item is a link when `href` is set, otherwise a button calling its
+`click` function; the current page is marked with `active` (`aria-current="page"`). The items are Bootstrap nav pills:
+the current page is filled with `--bs-nav-pills-link-active-bg`, the primary color. An
+item with `children` is a button opening and closing its sub menu (disclosure pattern), open by default when one of its
+items is active. The `Réduire` button collapses the menu to the icons of the first level items (the first two letters of
+the label for an item without `icon`, e.g. `Do` for `Documents utiles`), whose labels remain their accessible names and tooltips. Collapsed, a sub menu button
+expands the menu with the sub menu open. The menu and its sub menus open and close with an animation (`0.35s`, like the Bootstrap
+collapse), none when the user asks for reduced motion.
+
+```html
+<div class="d-flex flex-column min-vh-100">
+  <header class="sticky-top">…</header>
+  <div class="d-flex flex-grow-1">
+    <als-side-menu items.bind="menuItems" style="--als-side-menu-top: 4.5rem"></als-side-menu>
+    <div class="flex-grow-1 d-flex flex-column">
+      <main class="flex-grow-1">…</main>
+      <als-footer type="compact" links.bind="footerLinks" style="--als-footer-padding-start: 2rem"></als-footer>
+    </div>
+  </div>
+</div>
+```
+
+```javascript
+menuItems = [
+  { label: "Informations de l'entreprise", icon: 'bi bi-briefcase', href: '#/entreprise', active: true },
+  {
+    label: 'Mes exports',
+    icon: 'bi bi-download',
+    children: [
+      { label: "Ma demande d'exports", icon: 'fa-solid fa-download', href: '#/exports', id: 'menu-exports' },
+      { label: "Ma bibliothèque d'exports", href: '#/bibliotheque' }
+    ]
+  },
+  { label: 'Mieux connaître vos salariés', icon: 'bi bi-chat', click: () => this.openSurvey() }
+];
+```
+
+The items often come from a table of the app: map its rows to the items. With the Aurelia router, the `active` getter
+follows the navigation:
+
+```javascript
+menuItems = this.router.navigation.map(nav => ({
+  label: nav.title,
+  icon: nav.settings.icon,
+  href: nav.href,
+  get active() {
+    return nav.isActive;
+  }
+}));
+```
+
+A `click` function may be asynchronous (e.g. check the data of the page, or open a dialog, before navigating): set the
+`active` of the items once the navigation is done.
+
+| Attribute | Role | Possible values | Default value |
+|---|---|---|---|
+| `items` | Menu items: `icon` holds the classes of the icon, of any icon font (e.g. `bi bi-house`, `fa-solid fa-house`), `id` the id of the link or button (e.g. for the e2e tests), `expanded` the state of the sub menu | Array of `{ label, icon?, id?, href?, click?, active?, children?, expanded? }` | `[]` |
+| `collapsed` | Whether only the icons are displayed (two-way) | `true` or `false` | `true` below `768px`, otherwise `false` |
+| `label` | Accessible name of the navigation | Any string | `Menu principal` |
+
+The menu is `16rem` wide, `76px` collapsed (`--als-cookie-space`, the width of the cookie consent button), and ends
+with the same space so that its last items scroll clear of that button. Its top, `0` by default, is set with the
+`--als-side-menu-top` CSS variable, e.g. the height of a sticky header.
+
+The footer goes in the content column, at the bottom of the content, beside the menu. The cookie consent button then
+sits over the menu: the footer needs no space for it on its left, which `--als-footer-padding-start` set on the footer
+reduces (e.g. `2rem`, the padding of its right side).
 
 ### `breadcrumbs`
 

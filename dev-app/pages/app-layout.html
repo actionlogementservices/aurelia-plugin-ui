@@ -11,277 +11,296 @@
       <als-user-menu initials="UA" items.bind="userMenuItems"></als-user-menu>
     </header>
 
-    <div class="flex-grow-1 py-4 cookie-space-x">
-      <breadcrumbs></breadcrumbs>
-      <h1>Page content</h1>
-      <form ref="form" novalidate class="container-fluid gx-0" submit.trigger="handleSubmit()">
-        <div class="row">
-          <div class="col">
-            <als-field label="Nom" required="true">
-              <input
-                class="form-control"
-                name="name"
-                autocomplete="name"
-                placeholder="Votre nom"
-                required
-                value.bind="formData.name & validate" />
-            </als-field>
-            <p>NAME = ${formData.name}</p>
-          </div>
-          <div class="col">
-            <als-field
-              label="E-mail"
-              required="true"
-              hint="Saisir deja@utilise.fr pour simuler une erreur renvoyée par le serveur.">
-              <input
-                type="email"
-                class="form-control"
-                name="email"
-                placeholder="Votre email"
-                autocomplete="email"
-                input-filter="email"
-                required
-                value.bind="formData.email & validate" />
-            </als-field>
-            <p>EMAIL = ${formData.email}</p>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col">
-            <als-field label="Âge" required="true" hint="Valeur comprise entre 18 et 150.">
-              <input
-                class="form-control"
-                name="age"
-                required
-                inputmode="numeric"
-                input-mask="integer"
-                value.bind="formData.age | formInputNumberFormat:'integer' & validate" />
-            </als-field>
-            <p>AGE = ${formData.age}</p>
-          </div>
-          <div class="col">
-            <als-field label="Âge" required="true" hint="Valeur comprise entre 18 et 150.">
-              <input
-                class="form-control"
-                name="age"
-                required
-                inputmode="numeric"
-                input-mask="integer"
-                value.bind="formData.age | formInputNumberFormat:'integer' & validate" />
-            </als-field>
-            <p>AGE duplicate = ${formData.age}</p>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col">
-            <als-field label="Taille (m)" required="true">
-              <input
-                class="form-control"
-                name="height"
-                required
-                inputmode="decimal"
-                input-mask="decimal"
-                value.bind="formData.height | formInputNumberFormat:'decimal' & validate" />
-            </als-field>
-            <p>HEIGHT = ${formData.height}</p>
-          </div>
-          <div class="col">
-            <als-field label="Montant" required="true">
-              <input
-                class="form-control"
-                name="money"
-                required
-                inputmode="decimal"
-                input-mask="currency"
-                value.bind="formData.money | formInputNumberFormat:'currency' & validate" />
-              <span class="input-group-text" aria-hidden="true">€</span>
-            </als-field>
-            <p>MONEY = ${formData.money}</p>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col">
-            <als-field label="Mot de passe" required="true">
-              <input
-                type="password"
-                class="form-control"
-                name="password"
-                autocomplete="new-password"
-                required
-                value.bind="formData.password & validate" />
-              <als-password-toggle></als-password-toggle>
-            </als-field>
-            <p>PASSWORD = ${formData.password}</p>
-          </div>
-          <div class="col">
-            <als-field label="Année" required="true">
-              <select class="form-select" name="year" required value.bind="formData.year & validate">
-                <option model.bind="null">Sélectionner</option>
-                <option repeat.for="item of yearOptions" model.bind="item.value">${item.label}</option>
-              </select>
-            </als-field>
-            <p>YEAR = ${formData.year}</p>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col">
-            <als-field label="Années" required="true">
-              <als-multi-select
-                items.bind="yearOptions"
-                value.bind="formData.years & validate"></als-multi-select>
-            </als-field>
-            <p>YEARS = [${formData.years}]</p>
-          </div>
-          <div class="col">
-            <als-field label="Date" required="true">
-              <als-datepicker
-                value.bind="formData.date & validate"
-                min-date.bind="mindateString"
-                max-date.bind="maxDateString"></als-datepicker>
-            </als-field>
-            <p>DATE = ${formData.date}</p>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col">
-            <als-field label="Civilité" required="true" group="true">
-              <div repeat.for="item of civilityOptions" class="form-check form-check-inline">
-                <input
-                  type="radio"
-                  class="form-check-input"
-                  id="civility-${item.value}"
-                  name="civility"
-                  required
-                  model.bind="item.value"
-                  checked.bind="formData.civility & validate" />
-                <label class="form-check-label" for="civility-${item.value}">${item.label}</label>
+    <div class="d-flex flex-grow-1">
+      <!-- below the sticky header -->
+      <als-side-menu items.bind="sideMenuItems" style="--als-side-menu-top: 4.5rem"></als-side-menu>
+      <!-- the content, then the footer, beside the menu -->
+      <div class="flex-grow-1 d-flex flex-column">
+        <div class="flex-grow-1 py-4 px-4">
+          <breadcrumbs></breadcrumbs>
+          <h1>Page content</h1>
+          <form ref="form" novalidate class="container-fluid gx-0" submit.trigger="handleSubmit()">
+            <div class="row">
+              <div class="col">
+                <als-field label="Nom" required="true">
+                  <input
+                    class="form-control"
+                    name="name"
+                    autocomplete="name"
+                    placeholder="Votre nom"
+                    required
+                    value.bind="formData.name & validate" />
+                </als-field>
+                <p>NAME = ${formData.name}</p>
               </div>
-            </als-field>
-            <p>CIVILITY = ${formData.civility}</p>
-          </div>
-          <div class="col">
-            <als-field>
-              <div class="form-check">
-                <input
-                  type="checkbox"
-                  class="form-check-input"
-                  id="terms"
-                  name="terms"
-                  checked.bind="formData.terms & validate" />
-                <label class="form-check-label" for="terms">J'accepte les conditions d'utilisation</label>
+              <div class="col">
+                <als-field
+                  label="E-mail"
+                  required="true"
+                  hint="Saisir deja@utilise.fr pour simuler une erreur renvoyée par le serveur.">
+                  <input
+                    type="email"
+                    class="form-control"
+                    name="email"
+                    placeholder="Votre email"
+                    autocomplete="email"
+                    input-filter="email"
+                    required
+                    value.bind="formData.email & validate" />
+                </als-field>
+                <p>EMAIL = ${formData.email}</p>
               </div>
-            </als-field>
-            <p>TERMS = ${formData.terms}</p>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col">
-            <als-field label="Centres d'intérêt" required="true" hint="Au moins un choix." group="true">
-              <div repeat.for="item of interestOptions" class="form-check">
-                <input
-                  type="checkbox"
-                  class="form-check-input"
-                  id="interest-${item.value}"
-                  name="interests"
-                  model.bind="item.value"
-                  checked.bind="formData.interests & validate" />
-                <label class="form-check-label" for="interest-${item.value}">${item.label}</label>
+            </div>
+            <div class="row">
+              <div class="col">
+                <als-field label="Âge" required="true" hint="Valeur comprise entre 18 et 150.">
+                  <input
+                    class="form-control"
+                    name="age"
+                    required
+                    inputmode="numeric"
+                    input-mask="integer"
+                    value.bind="formData.age | formInputNumberFormat:'integer' & validate" />
+                </als-field>
+                <p>AGE = ${formData.age}</p>
               </div>
-            </als-field>
-            <p>INTERESTS = [${formData.interests}]</p>
-          </div>
-          <div class="col">
-            <als-field label="Commentaire" required="true" hint="200 caractères maximum.">
-              <textarea
-                class="form-control"
-                name="comment"
-                rows="4"
-                placeholder="Votre commentaire"
-                required
-                value.bind="formData.comment & validate"></textarea>
-            </als-field>
-            <p class="text-break">COMMENT = ${formData.comment}</p>
-          </div>
+              <div class="col">
+                <als-field label="Âge" required="true" hint="Valeur comprise entre 18 et 150.">
+                  <input
+                    class="form-control"
+                    name="age"
+                    required
+                    inputmode="numeric"
+                    input-mask="integer"
+                    value.bind="formData.age | formInputNumberFormat:'integer' & validate" />
+                </als-field>
+                <p>AGE duplicate = ${formData.age}</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col">
+                <als-field label="Taille (m)" required="true">
+                  <input
+                    class="form-control"
+                    name="height"
+                    required
+                    inputmode="decimal"
+                    input-mask="decimal"
+                    value.bind="formData.height | formInputNumberFormat:'decimal' & validate" />
+                </als-field>
+                <p>HEIGHT = ${formData.height}</p>
+              </div>
+              <div class="col">
+                <als-field label="Montant" required="true">
+                  <input
+                    class="form-control"
+                    name="money"
+                    required
+                    inputmode="decimal"
+                    input-mask="currency"
+                    value.bind="formData.money | formInputNumberFormat:'currency' & validate" />
+                  <span class="input-group-text" aria-hidden="true">€</span>
+                </als-field>
+                <p>MONEY = ${formData.money}</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col">
+                <als-field label="Mot de passe" required="true">
+                  <input
+                    type="password"
+                    class="form-control"
+                    name="password"
+                    autocomplete="new-password"
+                    required
+                    value.bind="formData.password & validate" />
+                  <als-password-toggle></als-password-toggle>
+                </als-field>
+                <p>PASSWORD = ${formData.password}</p>
+              </div>
+              <div class="col">
+                <als-field label="Année" required="true">
+                  <select class="form-select" name="year" required value.bind="formData.year & validate">
+                    <option model.bind="null">Sélectionner</option>
+                    <option repeat.for="item of yearOptions" model.bind="item.value">${item.label}</option>
+                  </select>
+                </als-field>
+                <p>YEAR = ${formData.year}</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col">
+                <als-field label="Années" required="true">
+                  <als-multi-select
+                    items.bind="yearOptions"
+                    value.bind="formData.years & validate"></als-multi-select>
+                </als-field>
+                <p>YEARS = [${formData.years}]</p>
+              </div>
+              <div class="col">
+                <als-field label="Date" required="true">
+                  <als-datepicker
+                    value.bind="formData.date & validate"
+                    min-date.bind="mindateString"
+                    max-date.bind="maxDateString"></als-datepicker>
+                </als-field>
+                <p>DATE = ${formData.date}</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col">
+                <als-field label="Civilité" required="true" group="true">
+                  <div repeat.for="item of civilityOptions" class="form-check form-check-inline">
+                    <input
+                      type="radio"
+                      class="form-check-input"
+                      id="civility-${item.value}"
+                      name="civility"
+                      required
+                      model.bind="item.value"
+                      checked.bind="formData.civility & validate" />
+                    <label class="form-check-label" for="civility-${item.value}">${item.label}</label>
+                  </div>
+                </als-field>
+                <p>CIVILITY = ${formData.civility}</p>
+              </div>
+              <div class="col">
+                <als-field>
+                  <div class="form-check">
+                    <input
+                      type="checkbox"
+                      class="form-check-input"
+                      id="terms"
+                      name="terms"
+                      checked.bind="formData.terms & validate" />
+                    <label class="form-check-label" for="terms">J'accepte les conditions d'utilisation</label>
+                  </div>
+                </als-field>
+                <p>TERMS = ${formData.terms}</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col">
+                <als-field label="Centres d'intérêt" required="true" hint="Au moins un choix." group="true">
+                  <div repeat.for="item of interestOptions" class="form-check">
+                    <input
+                      type="checkbox"
+                      class="form-check-input"
+                      id="interest-${item.value}"
+                      name="interests"
+                      model.bind="item.value"
+                      checked.bind="formData.interests & validate" />
+                    <label class="form-check-label" for="interest-${item.value}">${item.label}</label>
+                  </div>
+                </als-field>
+                <p>INTERESTS = [${formData.interests}]</p>
+              </div>
+              <div class="col">
+                <als-field label="Commentaire" required="true" hint="200 caractères maximum.">
+                  <textarea
+                    class="form-control"
+                    name="comment"
+                    rows="4"
+                    placeholder="Votre commentaire"
+                    required
+                    value.bind="formData.comment & validate"></textarea>
+                </als-field>
+                <p class="text-break">COMMENT = ${formData.comment}</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col">
+                <als-field label="Justificatif" required="true" hint="PDF, JPG ou PNG, 2 Mo maximum.">
+                  <input
+                    type="file"
+                    class="form-control"
+                    name="document"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    required
+                    ref="documentInput"
+                    files.bind="formData.document & validate" />
+                </als-field>
+                <p>DOCUMENT = ${formData.document[0].name}</p>
+              </div>
+              <div class="col">
+                <als-field label="Comment nous avez-vous connus ?" required="true">
+                  <select class="form-select" name="source" required value.bind="formData.source & validate">
+                    <option model.bind="null">Sélectionner</option>
+                    <option repeat.for="item of sourceOptions" model.bind="item.value">${item.label}</option>
+                  </select>
+                </als-field>
+                <als-field
+                  if.bind="formData.source === 'other'"
+                  label="Précisez"
+                  required="true"
+                  class="mt-3">
+                  <input
+                    class="form-control"
+                    name="sourceOther"
+                    required
+                    value.bind="formData.sourceOther & validate" />
+                </als-field>
+                <p>SOURCE = ${formData.source} ${formData.sourceOther}</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col">
+                <als-field
+                  label="Ville"
+                  required="true"
+                  hint="Saisir au moins une lettre, par exemple « par ».">
+                  <auto-complete
+                    class="form-control"
+                    controller.bind="cityController"
+                    placeholder="Rechercher une ville"
+                    label-key="name"
+                    value-key="code"
+                    delay="300"
+                    selected-value.bind="formData.city & validate"></auto-complete>
+                </als-field>
+                <p>CITY = ${formData.city}</p>
+              </div>
+              <div class="col"></div>
+            </div>
+            <div class="row">
+              <div class="col">
+                <als-field label="Date de début" required="true">
+                  <als-datepicker
+                    value.bind="formData.startDate & validate"
+                    min-date.bind="mindateString"
+                    max-date.bind="maxDateString"></als-datepicker>
+                </als-field>
+                <p>START = ${formData.startDate}</p>
+              </div>
+              <div class="col">
+                <als-field
+                  label="Date de fin"
+                  required="true"
+                  hint="Égale ou postérieure à la date de début.">
+                  <als-datepicker
+                    value.bind="formData.endDate & validate"
+                    min-date.bind="formData.startDate || mindateString"
+                    max-date.bind="maxDateString"></als-datepicker>
+                </als-field>
+                <p>END = ${formData.endDate}</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col">
+                <button class="btn btn-primary" type="submit" disabled.bind="submitting">Envoyer</button>
+                <button class="btn btn-outline-primary ms-2" type="button" click.trigger="fillForm()">
+                  Remplir avec des valeurs valides
+                </button>
+              </div>
+            </div>
+          </form>
         </div>
-        <div class="row">
-          <div class="col">
-            <als-field label="Justificatif" required="true" hint="PDF, JPG ou PNG, 2 Mo maximum.">
-              <input
-                type="file"
-                class="form-control"
-                name="document"
-                accept=".pdf,.jpg,.jpeg,.png"
-                required
-                ref="documentInput"
-                files.bind="formData.document & validate" />
-            </als-field>
-            <p>DOCUMENT = ${formData.document[0].name}</p>
-          </div>
-          <div class="col">
-            <als-field label="Comment nous avez-vous connus ?" required="true">
-              <select class="form-select" name="source" required value.bind="formData.source & validate">
-                <option model.bind="null">Sélectionner</option>
-                <option repeat.for="item of sourceOptions" model.bind="item.value">${item.label}</option>
-              </select>
-            </als-field>
-            <als-field if.bind="formData.source === 'other'" label="Précisez" required="true" class="mt-3">
-              <input
-                class="form-control"
-                name="sourceOther"
-                required
-                value.bind="formData.sourceOther & validate" />
-            </als-field>
-            <p>SOURCE = ${formData.source} ${formData.sourceOther}</p>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col">
-            <als-field label="Ville" required="true" hint="Saisir au moins une lettre, par exemple « par ».">
-              <auto-complete
-                class="form-control"
-                controller.bind="cityController"
-                placeholder="Rechercher une ville"
-                label-key="name"
-                value-key="code"
-                delay="300"
-                selected-value.bind="formData.city & validate"></auto-complete>
-            </als-field>
-            <p>CITY = ${formData.city}</p>
-          </div>
-          <div class="col"></div>
-        </div>
-        <div class="row">
-          <div class="col">
-            <als-field label="Date de début" required="true">
-              <als-datepicker
-                value.bind="formData.startDate & validate"
-                min-date.bind="mindateString"
-                max-date.bind="maxDateString"></als-datepicker>
-            </als-field>
-            <p>START = ${formData.startDate}</p>
-          </div>
-          <div class="col">
-            <als-field label="Date de fin" required="true" hint="Égale ou postérieure à la date de début.">
-              <als-datepicker
-                value.bind="formData.endDate & validate"
-                min-date.bind="formData.startDate || mindateString"
-                max-date.bind="maxDateString"></als-datepicker>
-            </als-field>
-            <p>END = ${formData.endDate}</p>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col">
-            <button class="btn btn-primary" type="submit" disabled.bind="submitting">Envoyer</button>
-            <button class="btn btn-outline-primary ms-2" type="button" click.trigger="fillForm()">
-              Remplir avec des valeurs valides
-            </button>
-          </div>
-        </div>
-      </form>
+        <!-- the cookie consent button is over the menu: no space to keep for it in the footer -->
+        <als-footer
+          type="compact"
+          links.bind="footerLinks"
+          style="--als-footer-padding-start: 2rem"></als-footer>
+      </div>
     </div>
-
-    <als-footer type="compact" links.bind="footerLinks"></als-footer>
-    <als-footer links.bind="footerLinks"></als-footer>
   </div>
 </template>
