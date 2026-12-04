@@ -356,7 +356,9 @@ The attributes are read once (`one-time` binding):
 The footer starts `76px` from the left of the screen and its top band is at least `76px` high, so that the cookie
 consent button injected by Google Tag Manager (`46px` x `46px`, `15px` from the left and the bottom) hides none of its
 content. This space comes from the `--als-cookie-space` CSS variable of the theme (`76px`, Sass `$als-cookie-space`),
-that an app can also use to keep its own content clear of the button, or reduce if it has no such button.
+that an app can also use to keep its own content clear of the button, or reduce if it has no such button. The left
+space alone is set with the `--als-footer-padding-start` CSS variable of the footer, e.g. `2rem` when the button is
+elsewhere, over an [`als-side-menu`](#als-side-menu).
 
 ### `als-user-menu`
 
