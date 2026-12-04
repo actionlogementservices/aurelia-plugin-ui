@@ -86,6 +86,9 @@ a &#x60;[slot&#x3D;&quot;toggle&quot;]&#x60; element is projected into the toggl
   * [elements/als-footer/als-footer](src-elements-als-footer_als-footer.md) - _Implements the **&#x60;als-footer&#x60; custom element** that displays a generic footer with a list of links._
   * [elements/als-gtag/als-gtag](src-elements-als-gtag_als-gtag.md) - _Implements the **&#x60;als-gtag&#x60; custom element** that injects the Google Tag Manager script and noscript fallback.
 Use a single instance near the root of the application._
+  * [elements/als-side-menu/als-side-menu](src-elements-als-side-menu_als-side-menu.md) - _Implements the **&#x60;als-side-menu&#x60; custom element** that displays a navigation menu beside the page content, which it
+never covers: collapsed, it only shows the icons. Each item is a link when &#x60;href&#x60; is set, otherwise a button calling
+&#x60;click&#x60;; an item with &#x60;children&#x60; opens and closes its sub menu._
   * [elements/als-user-menu/als-user-menu](src-elements-als-user-menu_als-user-menu.md) - _Implements the **&#x60;als-user-menu&#x60; custom element** that displays the user&#x27;s initials and a dropdown of account actions.
 Each item is a link when &#x60;href&#x60; is set, otherwise &#x60;click&#x60; is called._
   * [elements/breadcrumbs/breadcrumbs](src-elements-breadcrumbs_breadcrumbs.md) - _Implements the **&#x60;breadcrumbs&#x60; custom element** that displays the current route._

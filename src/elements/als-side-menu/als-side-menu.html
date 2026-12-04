@@ -1,0 +1,98 @@
+<template>
+  <require from="./als-side-menu.css"></require>
+
+  <nav class="als-side-menu ${collapsed ? 'collapsed' : ''}" aria-label.bind="label">
+    <!-- the visible text is part of the accessible name (WCAG 2.5.3) -->
+    <button
+      type="button"
+      class="als-side-menu-toggle"
+      aria-label="${collapsed ? 'Déplier le menu' : 'Réduire le menu'}"
+      title="${collapsed ? 'Déplier le menu' : 'Réduire le menu'}"
+      click.trigger="collapsed = !collapsed">
+      <span if.bind="!collapsed" aria-hidden="true">Réduire</span>
+      <i class="bi ${collapsed ? 'bi-chevron-right' : 'bi-chevron-left'}" aria-hidden="true"></i>
+    </button>
+
+    <!-- bootstrap nav pills, the current page filled in the primary color;
+         an icon is a list of classes, of any icon font (bootstrap-icons, Font Awesome...);
+         a link navigates, a button triggers an action, an item with children opens its sub menu (disclosure);
+         collapsed, the menu clips the labels (faded out), which stay the accessible names of the icons -->
+    <ul class="nav nav-pills flex-column">
+      <li repeat.for="item of items" class="nav-item">
+        <button
+          if.bind="item.children"
+          type="button"
+          id.bind="item.id & attr"
+          class="nav-link"
+          title.bind="collapsed ? item.label : null"
+          aria-expanded="${item.expanded && !collapsed ? 'true' : 'false'}"
+          aria-controls="${id}-${$index}"
+          click.trigger="toggle(item)">
+          <i if.bind="item.icon" class.bind="item.icon" aria-hidden="true"></i>
+          <span if.bind="collapsed && !item.icon" class="als-side-menu-initial" aria-hidden="true">
+            ${initials(item.label)}
+          </span>
+          <span class="als-side-menu-label">${item.label}</span>
+          <i class="bi ${item.expanded ? 'bi-chevron-up' : 'bi-chevron-down'} ms-auto" aria-hidden="true"></i>
+        </button>
+        <a
+          if.bind="!item.children && item.href"
+          id.bind="item.id & attr"
+          class="nav-link ${item.active ? 'active' : ''}"
+          href.bind="item.href"
+          title.bind="collapsed ? item.label : null"
+          aria-current.bind="item.active ? 'page' : null">
+          <i if.bind="item.icon" class.bind="item.icon" aria-hidden="true"></i>
+          <span if.bind="collapsed && !item.icon" class="als-side-menu-initial" aria-hidden="true">
+            ${initials(item.label)}
+          </span>
+          <span class="als-side-menu-label">${item.label}</span>
+        </a>
+        <button
+          if.bind="!item.children && !item.href"
+          type="button"
+          id.bind="item.id & attr"
+          class="nav-link ${item.active ? 'active' : ''}"
+          title.bind="collapsed ? item.label : null"
+          aria-current.bind="item.active ? 'page' : null"
+          click.trigger="item.click()">
+          <i if.bind="item.icon" class.bind="item.icon" aria-hidden="true"></i>
+          <span if.bind="collapsed && !item.icon" class="als-side-menu-initial" aria-hidden="true">
+            ${initials(item.label)}
+          </span>
+          <span class="als-side-menu-label">${item.label}</span>
+        </button>
+
+        <!-- animated, closed out of the keyboard and screen readers reach (als-side-menu.css) -->
+        <div
+          if.bind="item.children"
+          id="${id}-${$index}"
+          class="als-side-menu-collapse ${item.expanded && !collapsed ? 'open' : ''}">
+          <ul class="nav nav-pills flex-column als-side-menu-sub">
+            <li repeat.for="child of item.children" class="nav-item">
+              <a
+                if.bind="child.href"
+                id.bind="child.id & attr"
+                class="nav-link ${child.active ? 'active' : ''}"
+                href.bind="child.href"
+                aria-current.bind="child.active ? 'page' : null">
+                <i if.bind="child.icon" class.bind="child.icon" aria-hidden="true"></i>
+                ${child.label}
+              </a>
+              <button
+                else
+                type="button"
+                id.bind="child.id & attr"
+                class="nav-link ${child.active ? 'active' : ''}"
+                aria-current.bind="child.active ? 'page' : null"
+                click.trigger="child.click()">
+                <i if.bind="child.icon" class.bind="child.icon" aria-hidden="true"></i>
+                ${child.label}
+              </button>
+            </li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </nav>
+</template>

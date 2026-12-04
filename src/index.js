@@ -41,6 +41,7 @@ function configure(aurelia) {
     PLATFORM.moduleName('./elements/als-dropdown/als-dropdown'),
     PLATFORM.moduleName('./elements/als-footer/als-footer'),
     PLATFORM.moduleName('./elements/als-gtag/als-gtag'),
+    PLATFORM.moduleName('./elements/als-side-menu/als-side-menu'),
     PLATFORM.moduleName('./elements/als-user-menu/als-user-menu'),
 
     PLATFORM.moduleName('./elements/breadcrumbs/breadcrumbs'),
