@@ -1,0 +1,148 @@
+/* a column beside the content, never over it: the host is a flex item of the page layout, which keeps it in view */
+als-side-menu {
+  display: block;
+  flex: none;
+  align-self: flex-start;
+  position: sticky;
+  /* height of a sticky header above the menu */
+  top: var(--als-side-menu-top, 0px);
+  height: calc(100vh - var(--als-side-menu-top, 0px));
+  /* clips the items while the menu collapses */
+  overflow: hidden auto;
+  background-color: var(--bs-neutral-50);
+  /* a border, like the bootstrap border-end utility, rather than a shadow, which would mean the menu is over the page */
+  border-right: var(--bs-border-width) solid var(--bs-border-color);
+}
+
+.als-side-menu {
+  /* space before the icons: centered in the collapsed menu */
+  --als-side-menu-inset: calc((var(--als-cookie-space) - 1.25rem) / 2);
+  width: 16rem;
+  /* the last items scroll clear of the cookie consent button, at the bottom left of the screen */
+  padding: 0.5rem 0 var(--als-cookie-space);
+  font-size: 0.875rem;
+  /* the timing of the bootstrap collapse */
+  transition: width 0.35s ease;
+
+  /* the items are bootstrap nav pills: square, semibold; always as wide as the open menu, so that the labels never
+     wrap again while it opens or closes, the collapsed menu clipping them */
+  .nav {
+    --bs-nav-link-padding-x: var(--als-side-menu-inset);
+    --bs-nav-link-font-weight: 600;
+    --bs-nav-pills-border-radius: 0;
+    width: 16rem;
+  }
+
+  .als-side-menu-label {
+    transition: opacity 0.35s ease;
+  }
+
+  /* the icons only, above the cookie consent button */
+  &.collapsed {
+    width: var(--als-cookie-space);
+
+    .als-side-menu-label {
+      opacity: 0;
+    }
+  }
+
+  .als-side-menu-toggle,
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    text-align: start;
+
+    &:hover:not(.active) {
+      background-color: var(--bs-neutral-100);
+    }
+
+    /* inside the item: the menu scrolls, and would cut an outline around it */
+    &:focus-visible {
+      outline: 2px solid var(--bs-focus-ring-color);
+      outline-offset: -2px;
+    }
+
+    /* the same box for the icons of any font, and the initials replacing a missing icon */
+    > i,
+    .als-side-menu-initial {
+      flex: none;
+      width: 1.25rem;
+      font-size: 1.25rem;
+      text-align: center;
+    }
+
+    /* two letters: smaller, centered on the box of the icons */
+    .als-side-menu-initial {
+      display: flex;
+      justify-content: center;
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+  }
+
+  /* outside the nav: the look of its items; as wide as the menu, its chevron centered when collapsed */
+  .als-side-menu-toggle {
+    justify-content: flex-end;
+    gap: 0.25rem;
+    padding: 0.5rem var(--als-side-menu-inset);
+    border: 0;
+    background: none;
+    color: var(--bs-primary);
+    font-weight: 600;
+
+    > i {
+      font-size: 1rem;
+    }
+  }
+
+  /* a sub menu opens and closes by its height (grid rows from 0fr to 1fr); closed, it is hidden, out of the reach of
+     the keyboard and the screen readers, once the animation is over */
+  .als-side-menu-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.35s ease,
+      visibility 0.35s;
+
+    > .nav {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    &.open {
+      grid-template-rows: 1fr;
+      visibility: visible;
+    }
+  }
+
+  /* aligned with the labels of the items */
+  .als-side-menu-sub .nav-link {
+    padding-left: calc(var(--als-side-menu-inset) + 2rem);
+    font-weight: 400;
+  }
+
+  /* the current page (bootstrap .active), and the item of its sub menu while it is closed (or the menu collapsed) */
+  .nav-link.active,
+  .nav-link[aria-expanded='false']:has(+ .als-side-menu-collapse .active) {
+    /* white focus on the primary background, like the footer links */
+    --bs-focus-ring-color: var(--bs-white);
+    background-color: var(--bs-nav-pills-link-active-bg);
+    color: var(--bs-nav-pills-link-active-color);
+  }
+
+  /* open, the item of the sub menu of the current page */
+  .nav-link[aria-expanded='true']:has(+ .als-side-menu-collapse .active) {
+    font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    .als-side-menu-label,
+    .als-side-menu-collapse {
+      transition: none;
+    }
+  }
+}
