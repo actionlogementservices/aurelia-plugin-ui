@@ -80,7 +80,8 @@ This attribute works together with the &#x60;numberFormat&#x60; and the &#x60;cl
 * ![category:dropdown](https://img.shields.io/badge/category-dropdown-blue.svg?style=flat-square)
   * [elements/als-dropdown/als-dropdown](src-elements-als-dropdown_als-dropdown.md) - _Implements the **&#x60;als-dropdown&#x60; custom element** that instantiates a generic bootstrap dropdown.
 Any content placed inside the element is projected into the dropdown menu, and content placed inside
-a &#x60;[slot&#x3D;&quot;toggle&quot;]&#x60; element is projected into the toggle button, letting the caller fully control the markup._
+a &#x60;[slot&#x3D;&quot;toggle&quot;]&#x60; element is projected into the toggle button, letting the caller fully control the markup.
+The menu fades and slides in and out, none when the user asks for reduced motion._
 
 * ![category:element](https://img.shields.io/badge/category-element-3b631b.svg?style=flat-square)
   * [elements/als-footer/als-footer](src-elements-als-footer_als-footer.md) - _Implements the **&#x60;als-footer&#x60; custom element** that displays a generic footer with a list of links._

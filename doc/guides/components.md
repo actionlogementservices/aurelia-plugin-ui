@@ -364,7 +364,7 @@ elsewhere, over an [`als-side-menu`](#als-side-menu).
 ### `als-user-menu`
 
 User initials in an avatar, opening a menu of account actions. Each item is a link when `href` is set, otherwise a
-button calling its `click` function (activated by `Enter` and `Space`). The keyboard is the one of
+button calling its `click` function (activated by `Enter` and `Space`). The keyboard and the animation are the ones of
 [`als-dropdown`](#als-dropdown).
 
 ```html
@@ -505,7 +505,9 @@ Striped progress bar displayed while `loading` is `true`, e.g. during api calls.
 Generic Bootstrap dropdown, used by `als-user-menu` and `als-multi-select`. Its content is projected into the menu
 (a `<ul class="dropdown-menu">`), and the content of a `slot="toggle"` element into the toggle button. Each projected
 element that is not a `<li>` is wrapped in one: a `<li class="dropdown-item">`, or a plain `<li>` for a Bootstrap
-element such as a `<hr class="dropdown-divider">`.
+element such as a `<hr class="dropdown-divider">`. The menu fades and slides in and out (`0.2s`), none when the user
+asks for reduced motion; it stays in place while it closes, Popper still placing it above the toggle when there is no
+room below.
 
 | Key | Effect |
 |---|---|

@@ -11,6 +11,7 @@
 Implements the **&#x60;als-dropdown&#x60; custom element** that instantiates a generic bootstrap dropdown.
 Any content placed inside the element is projected into the dropdown menu, and content placed inside
 a &#x60;[slot&#x3D;&quot;toggle&quot;]&#x60; element is projected into the toggle button, letting the caller fully control the markup.
+The menu fades and slides in and out, none when the user asks for reduced motion.
 
 ## Constructors
 
@@ -141,7 +142,9 @@ ___toggle__ | `HTMLButtonElement` | *Html toggle button element. @type {HTMLButt
 ___menu__ | `HTMLUListElement` | *Html dropdown menu element. @type {HTMLUListElement}*
 ___dropdown__ | `Dropdown` | *Bootstrap dropdown. @type {Dropdown}*
 ___handleShow__ | `() => void` | *Bound handler used to track the dropdown open state. @type {() &#x3D;&gt; void}*
-___handleHide__ | `() => void` | *Bound handler used to track the dropdown closed state. @type {() &#x3D;&gt; void}*
+___closingPosition__ | `{ style: string, popper?: string }` | *Inline style and &#x60;data-bs-popper&#x60; of the menu, saved when it closes. @type {{ style: string, popper?: string }}*
+___handleHide__ | `() => void` | *Bound handler used to track the dropdown closed state, saving the position of the menu (see &#x60;_handleHidden&#x60;).*
+___handleHidden__ | `() => void` | *Bound handler restoring the position removed by Popper, so that the closed menu fades out in place. @type {() &#x3D;&gt; void}*
 ___handleKeydown__ | `(event: KeyboardEvent) => void` | *Keydown listener of the window, in the capture phase: it runs before bootstrap&#x27;s one, which listens to the
 document in the capture phase too and stops the arrows of the toggle button and of the menu.*
 ___menuObserver__ | `MutationObserver` | *Observes the menu for projected content added after &#x60;attached()&#x60;, e.g. from async-bound &#x60;repeat.for&#x60; items.*
