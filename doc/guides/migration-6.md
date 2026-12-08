@@ -30,6 +30,9 @@ rg -n "manageKey|ignoringReset" --glob "*.{js,ts,html}"
 # simple-table selection checkboxes: the styles and the end-to-end tests of the tick column
 rg -n "simple-table[^{,]*(\.selection|bi-check|table-info|thead)" --glob "*.{css,scss,less}"
 rg -n "Tout sélectionner|bi-check|\.selection\b|table-info" --glob "*.{js,ts,cy.*,spec.*,e2e.*}"
+# footer links in reading order: the footers and the pre-login pages, then the styles of the footer
+rg -n "<als-footer|<als-pre-login" --glob "*.html"
+rg -n "als-footer|social-media-container|links-container" --glob "*.{css,scss,less}"
 ```
 
 ## Breaking changes
@@ -267,6 +270,46 @@ The attributes and the `change` and `blur` events of the table are unchanged; a 
 **Check**: in the browser, reach the checkboxes with `Tab`, toggle them with `Space`, and check that the selection
 bound to `selected-items` follows.
 
+### The links of `als-footer` are displayed in reading order
+
+Both types of `als-footer` (and the footer of `als-pre-login`, through `footer-links` and `footer-type`) display the
+`links` in the order of the array, then the accessibility link last, on the right, so that the `Tab` order follows the
+display. The attributes are unchanged.
+
+| | 5.x | 6.0.0 |
+|---|---|---|
+| `type="default"` | accessibility link first, then `links` | `links`, then the accessibility link |
+| `type="compact"`, below `768px` | accessibility link first, then `links` | `links`, then the accessibility link |
+| `type="compact"`, from `768px` | displayed in reverse (`flex-md-row-reverse`): `links` from the last one, then the accessibility link | `links`, then the accessibility link |
+| `type="compact"`, the links | in a `div` | in a `nav` named "Navigation du pied de page", like the default type |
+| Layout | Bootstrap grid (`.row`, `.col-2`, `.col-md-4`...) | flex boxes (`.social-media-container`, `.links-container .links`) |
+
+**Change:**
+
+- **`links` passed in reverse order** so that a compact footer read in the right order on a wide screen: pass them in
+  reading order.
+
+  ```javascript
+  // before: displayed "Mentions légales | CGU | Accessibilité" from 768px
+  footerLinks = [
+    { text: 'CGU', url: 'https://example.com/cgu' },
+    { text: 'Mentions légales', url: 'https://example.com/mentions-legales' }
+  ];
+  // after
+  footerLinks = [
+    { text: 'Mentions légales', url: 'https://example.com/mentions-legales' },
+    { text: 'CGU', url: 'https://example.com/cgu' }
+  ];
+  ```
+
+- **Styles** of the application targeting the grid columns of the footer (`als-footer .col-2`, `.col-md-4`...): target
+  `.social-media-container` or `.links-container` instead.
+- **End-to-end tests** checking the order of the footer links, or finding the accessibility link as the first one:
+  expect it last.
+
+**Check**: in the browser, at a mobile and a desktop width, check the order of the footer links and that `Tab` follows
+it.
+
 ## Visible changes
 
 They need no code change, unless the application styles the same elements.
@@ -311,6 +354,11 @@ They need no code change, unless the application styles the same elements.
 - **`als-pre-login`**: the title is a `h1` sized as a `h2` (`.h2`) instead of a `h2`, the logo is wrapped in a
   `div.als-logo[role="img"]` named "Action Logement", and the side image is decorative (`alt=""`). Check the styles
   targeting `als-pre-login h2` or `pre-login-logo.als-logo`.
+- **`als-footer`**: the footer leaves `76px` on its left and is at least `76px` high (`--als-cookie-space`), clear of
+  the cookie consent button that Google Tag Manager adds at the bottom left of the screen; an application without that
+  button, or with it over a side menu, reduces the left space with `--als-footer-padding-start` (e.g. `2rem`). The slogan
+  next to the logo is displayed from `992px` (it was from `576px`). In the compact footer, the links stay on one line next
+  to the logo from `768px` (their labels wrap instead), in `0.75rem` below `992px` and `1rem` above.
 - **Dialogs**: the dialog is named by its `modal-title` or `offcanvas-title` (`aria-labelledby`), unless the view names
   it itself.
 - **`als-dropdown`, `als-user-menu`, `als-multi-select`**: the arrows move the focus between the controls of the menu
