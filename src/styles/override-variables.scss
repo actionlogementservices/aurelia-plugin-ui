@@ -13,6 +13,10 @@ $neutral-900: #4a4f56 !default;
 $als-blue: #003f7a !default;
 $als-red: #e41d4b !default;
 
+// space kept clear of the cookie consent button injected by Google Tag Manager in the apps (46px x 46px, 15px from the
+// left and the bottom of the screen): 15px + 46px + 15px
+$als-cookie-space: 76px !default;
+
 $blue: #0d6efd !default;
 $indigo: #6610f2 !default;
 $purple: #6f42c1 !default;
@@ -22,7 +26,6 @@ $orange: #fd7e14 !default;
 $yellow: #ffb200 !default;
 $green: #198754 !default;
 $teal: #20c997 !default;
-$cyan: #0080ff !default;
 
 $white: #ffffff !default;
 $black: #000000 !default;
@@ -30,6 +33,7 @@ $black: #000000 !default;
 :root {
   --als-blue: #{$als-blue};
   --als-red: #{$als-red};
+  --als-cookie-space: #{$als-cookie-space};
   --bs-neutral-25: #{$neutral-25};
   --bs-neutral-50: #{$neutral-50};
   --bs-neutral-100: #{$neutral-100};
@@ -41,10 +45,17 @@ $black: #000000 !default;
   --bs-neutral-700: #{$neutral-700};
   --bs-neutral-800: #{$neutral-800};
   --bs-neutral-900: #{$neutral-900};
+  // border of the form fields, for the components that draw it themselves
+  --als-input-border-color: #{$neutral-700};
 }
 
 $primary: $als-blue !default;
 $secondary: $als-red !default;
+// errors: a darker shade of the brand red, to tell them apart from $als-red and reach 4.5:1 against white
+// for the error messages and the white text of the error toast (WCAG 1.4.3)
+$danger: shade-color($als-red, 10%) !default;
+// information: the info blue of the DSFR, with a white text at 5.8:1 (WCAG 1.4.3)
+$info: #0063cb !default;
 
 $border-radius: 0.25rem !default;
 
@@ -55,15 +66,25 @@ $small-font-size: 0.75rem !default;
 $enable-negative-margins: true !default;
 $enable-validation-icons: false !default;
 $enable-deprecation-messages: false !default;
+// the dropdown toggles draw their own chevron
+$enable-caret: false !default;
 
 $focus-ring-width: 2px !default;
-$focus-ring-color: $red !default;
+// focus: the primary color, red being kept for errors (as in Carbon, DSFR); dark surfaces redefine --bs-focus-ring-color in white
+$focus-ring-color: $als-blue !default;
+// no bootstrap glow on the tabs, the pagination and the close buttons: they get the outline of the other controls
+// (override-components.scss)
+$nav-link-focus-box-shadow: none !default;
+$pagination-focus-box-shadow: none !default;
+$btn-close-focus-shadow: none !default;
 
 // Buttons
 $btn-font-weight: 600 !default;
 
-// Input
-$input-focus-border-color: $neutral-300 !default;
+// Input: the borders of the fields, checkboxes and radios reach 3:1 against the background (WCAG 1.4.11)
+$input-border-color: $neutral-700 !default;
+$input-focus-border-color: $neutral-700 !default;
+$form-check-input-border: var(--bs-border-width) solid $neutral-700 !default;
 $input-focus-width: 1px !default;
 $input-group-addon-bg: $white !default;
 

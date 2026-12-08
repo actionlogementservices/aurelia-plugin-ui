@@ -33,7 +33,7 @@ Displays the toast.
 Parameters | Type | Description
 --- | --- | ---
 __toastHost__ | `HTMLDivElement` | *the div container that hosts toasts*
-__delay__ | `number` | *delay before hiding toast*
+__delay__ | `number` | *delay in ms before hiding toast, &#x60;0&#x60; or none to keep it until closed*
 __*return*__ | `Promise.<void>` | *await closing*
 
 ---
@@ -43,4 +43,3 @@ __*return*__ | `Promise.<void>` | *await closing*
 Name | Type | Description
 --- | --- | ---
 ___rootContainer__ | `HTMLElement` | **
-___bsToast__ | [Toast](src-core-toast-service_toast.md) | **

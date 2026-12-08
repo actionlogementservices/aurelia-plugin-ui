@@ -1,50 +1,80 @@
-// BUTTONS
-.btn:focus {
-  box-shadow: none;
-  outline: solid 2px $red;
+// the focus indicator shared by every control: an outline in the focus ring color, outside the visible box
+@mixin als-focus-ring {
+  outline: $focus-ring-width solid var(--bs-focus-ring-color);
   outline-offset: 2px;
 }
 
-.btn-primary {
-  background-color: $als-blue;
-  color: $white;
-  border: 1px solid $als-blue;
-}
-.btn-primary:hover {
-  background-color: shade-color($als-blue, 30%);
+// BUTTONS (.btn-primary and .btn-secondary come from $primary and $secondary)
+.btn:focus {
+  box-shadow: none;
+  @include als-focus-ring;
 }
 
-.btn-secondary {
-  background-color: $als-red;
-  color: $white;
-  border: 1px solid $als-red;
+// LINKS: the ring of the other controls instead of the browser default, shown on keyboard focus only
+// (.nav-link and .page-link: bootstrap removes their outline with a more specific selector)
+a:focus-visible,
+.nav-link:focus-visible,
+.page-link:focus-visible {
+  @include als-focus-ring;
 }
-.btn-secondary:hover {
-  background-color: shade-color($als-red, 30%);
+// rounded ring on the plain links; zero specificity: a link with its own radius (.btn, .rounded-circle, app tiles) keeps it
+:where(a:focus-visible) {
+  border-radius: $border-radius;
+}
+
+// CLOSE BUTTON (toasts, dialogs): the ring of the other controls instead of the bootstrap glow, on keyboard focus only;
+// the filter of .btn-close-white turns it white on a dark surface
+.btn-close:focus-visible {
+  @include als-focus-ring;
+}
+
+// a darker hover than bootstrap (30% instead of 15%) on the two brand buttons
+.btn-primary {
+  --bs-btn-hover-bg: #{shade-color($primary, 30%)};
+}
+.btn-secondary {
+  --bs-btn-hover-bg: #{shade-color($secondary, 30%)};
 }
 
 .btn-tertiary {
-  background-color: $white;
-  color: $als-blue;
-  border: 1px solid $als-blue;
-}
-.btn-tertiary:focus {
-  border: 1px solid $als-blue;
-}
-.btn-tertiary:hover {
-  border: 1px solid $als-blue;
-  background-color: $neutral-100;
+  @include button-variant(
+    $white,
+    $als-blue,
+    $color: $als-blue,
+    $hover-background: $neutral-100,
+    $hover-border: $als-blue,
+    $hover-color: $als-blue,
+    $active-background: $neutral-200,
+    $active-border: $als-blue,
+    $active-color: $als-blue,
+    $disabled-color: $als-blue
+  );
 }
 
-// FORM CONTROL
-.form-control:focus {
+// FORM CONTROL / SELECT: the outline replaces the bootstrap glow, also in the error state
+.form-control:focus,
+.form-select:focus,
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus {
   box-shadow: none;
-  outline: solid 2px $red;
-  outline-offset: 2px;
+}
+.form-control:focus,
+.form-select:focus {
+  @include als-focus-ring;
 }
 
-.form-control.is-invalid + .input-group-text {
-  border-color: $red;
+// CHECKBOX / RADIO: the outline of the other fields instead of the bootstrap glow, shown on keyboard focus only
+.form-check-input:focus,
+.form-check-input.is-invalid:focus {
+  box-shadow: none;
+}
+.form-check-input:focus-visible {
+  @include als-focus-ring;
+}
+
+.form-control.is-invalid + .input-group-text,
+.form-select:has(> .is-invalid) + .input-group-text {
+  border-color: $form-invalid-border-color;
 }
 
 // ACCORDION
@@ -62,20 +92,15 @@
   }
 }
 
-// DROPDOWN
+// DROPDOWN (no caret: $enable-caret is false)
 .dropdown-toggle {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.dropdown-toggle::after {
-  content: unset;
-}
-
 .dropdown-toggle:focus {
-  outline: solid 2px $red;
-  outline-offset: 2px;
+  @include als-focus-ring;
   box-shadow: 0 0 0 1px transparent;
 }
 
@@ -92,16 +117,37 @@
     cursor: pointer;
   }
 
+  // drawn above the input, like bootstrap does for .input-group .btn:focus
   button.input-group-text:focus-visible {
-    outline: 2px solid $als-blue;
-    outline-offset: -2px;
+    position: relative;
+    z-index: 5;
+    @include als-focus-ring;
   }
 
   &:hover {
     box-shadow: 0 0 0 1px $als-blue;
   }
-  &:focus {
-    outline: solid 2px $red;
-    outline-offset: 2px;
+  // the error state prevails over the hover state: the border thickens in red instead of mixing red and blue
+  &:has(.is-invalid):hover {
+    box-shadow: 0 0 0 1px $form-invalid-border-color;
+  }
+  // the focus state prevails over the hover state: a single ring around the focused field
+  &:focus-within:hover {
+    box-shadow: none;
+  }
+  // a field with an addon (€, calendar...) is one box: the focus ring wraps the field and its addon
+  // (a focused button addon, e.g. the password toggle, keeps its own ring, and an auto-complete shows the focus on
+  // its active option while there is one, see core/combobox)
+  &:has(> .input-group-text):has(
+      > .form-control:focus,
+      > .form-select:focus-within,
+      > .form-control [role='combobox']:focus:not([aria-activedescendant])
+    ) {
+    @include als-focus-ring;
+
+    > .form-control:focus-within,
+    > .form-select:focus-within {
+      outline: 0;
+    }
   }
 }

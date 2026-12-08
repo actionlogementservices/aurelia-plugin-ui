@@ -1,0 +1,28 @@
+/* the menu fades and slides in, and out in place (its position is restored by als-dropdown when it closes) */
+als-dropdown .dropdown-menu {
+  opacity: 0;
+  /* translate, not transform, used by Popper to position the menu */
+  translate: 0 -0.5rem;
+  transition:
+    opacity 0.2s ease-out,
+    translate 0.2s ease-out,
+    display 0.2s allow-discrete;
+
+  &:not(.show) {
+    pointer-events: none;
+  }
+
+  &.show {
+    opacity: 1;
+    translate: 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

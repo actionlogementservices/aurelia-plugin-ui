@@ -1,28 +1,19 @@
 import { computedFrom, inject, NewInstance } from 'aurelia-framework';
 import { faker } from '@faker-js/faker';
-import { Validator, ValidationControllerFactory } from 'aurelia-validation';
 
 import { ExempleDialog } from '../dialogs/exemple-dialog';
 import { AutoCompleteController } from 'resources/elements/auto-complete/auto-complete-controller';
 import { LockService } from 'core/lock-service/lock-service';
 import { ToastService } from 'core/toast-service/toast-service';
 import { DialogService } from 'core/dialog-service/dialog-service';
+import { toCalendarDate } from 'core/functions';
 import { Adresse } from 'resources/elements/auto-complete/adresse';
 
 export const wait = delay => new Promise(resolve => setTimeout(resolve, delay));
 
 /** @typedef {{ disabled: boolean, id: number, name: string; headcount: number, headcountMinusOne: number, email: string; color: string }} Item */
-/** @typedef {{ name: string; email: string; age: number, height: number, money: number, years: Array<number> }} FormData */
-/** @typedef {OptionsFlags<FormData> = {[Property in keyof FormData]: boolean;}} FormError */
 
-@inject(
-  NewInstance.of(AutoCompleteController),
-  ToastService,
-  LockService,
-  DialogService,
-  Validator,
-  ValidationControllerFactory
-)
+@inject(NewInstance.of(AutoCompleteController), ToastService, LockService, DialogService)
 export class Home {
   now = new Date();
   mindate = new Date();
@@ -33,19 +24,13 @@ export class Home {
   /** @type {Item[]} */ smallItemsList;
   /** @type {Item[]} */ selectedItems;
   /** @type {Item} */ selectedItem;
-  /** @type {string} */ selectedDate = new Date().toISOString();
+  /** @type {string} */ selectedDate = toCalendarDate(new Date());
   /** @type {any} */ selectedAdresse;
   /** @type {'modal' | 'offcanvas'} */ selectedDialogMode = 'modal';
   /** @type {'start' | 'end' | 'top' | 'bottom'} */ selectedOffcanvasPosition = 'end';
   /** @type {string} */ dialogStatus = 'Dialog not opened';
   /** @type {boolean} */ dialogFullscreen = false;
   /** @type {boolean} */ dialogLocked = false;
-  /** @type {FormData} */ formData;
-  /** @type {FormError} */ formErrors;
-  /** @type {boolean} */ isFormValid = false;
-  /** @type {boolean} */ errorName = false;
-  /** @type {Array<{label: string, value: number}>} */ yearOptions = [];
-  /** @type {Array<{label: string, value: string}>} */ formProfileItems;
   /** @type {Array<string>} */ footerLinks = [];
 
   /**
@@ -57,8 +42,8 @@ export class Home {
   constructor(controller, toast, lock, dialog) {
     this.maxDate.setMonth(this.maxDate.getMonth() + 1);
     this.mindate.setMonth(this.mindate.getMonth() - 1);
-    this.maxDateString = this.maxDate.toISOString();
-    this.mindateString = this.mindate.toISOString();
+    this.maxDateString = toCalendarDate(this.maxDate);
+    this.mindateString = toCalendarDate(this.mindate);
 
     this.environment = { name: 'LOCAL', type: 'dev' };
     this.itemsController = controller;
@@ -67,38 +52,6 @@ export class Home {
     this.dialog = dialog;
 
     this.footerLinks.push('https://example.com');
-
-    this.yearOptions = [
-      { label: 'Année 2017', value: 2017 },
-      { label: 'Année 2018', value: 2018 },
-      { label: 'Année 2019', value: 2019 },
-      { label: 'Année 2020', value: 2020 },
-      { label: 'Année 2021', value: 2021 },
-      { label: 'Année 2022', value: 2022 },
-      { label: 'Année 2023', value: 2023 },
-      { label: 'Année 2024', value: 2024 },
-      { label: 'Année 2025', value: 2025 },
-      { label: 'Année 2026', value: 2026 },
-      { label: 'Année 2027', value: 2027 }
-    ];
-
-    this.formData = {
-      name: '',
-      email: '',
-      age: 20,
-      height: 0,
-      money: 0,
-      years: [2026]
-    };
-
-    this.formErrors = {
-      name: false,
-      email: false,
-      age: false,
-      height: false,
-      money: false,
-      years: false
-    };
 
     const itemsList = [];
     for (let index = 0; index < 120; index++) {
@@ -217,11 +170,15 @@ export class Home {
   }
 
   showError() {
-    this.toast.error('Error!');
+    this.toast.error('Error <b>displayed until closed</b>, <img src="x" onerror="alert(1)">without its image!');
   }
 
   showSuccess() {
     this.toast.success('Success!');
+  }
+
+  showHidingError() {
+    this.toast.error('Error hidden after 4 seconds', 4000);
   }
 
   async showDialog() {
@@ -244,23 +201,14 @@ export class Home {
     this.toast.info(data.name);
   }
 
+  /** Simulates the loading of the rows of the table by the parent. */
+  async simulateTableLoading() {
+    this.tableLoading = true;
+    await wait(1500).finally(() => (this.tableLoading = false));
+  }
+
   @computedFrom('selectedDialogMode')
   get isDialogModalMode() {
     return this.selectedDialogMode === 'modal';
-  }
-
-  validateForm() {
-    this.isFormValid = Object.values(this.formErrors).every(error => !error);
-    return this.isFormValid;
-  }
-
-  handleSubmit() {
-    if (this.validateForm()) {
-      this.toast.success('Form submitted successfully!');
-    } else {
-      this.toast.error('Form has errors. Please fix them before submitting.');
-    }
-
-    return false; // Prevent default form submission behavior
   }
 }

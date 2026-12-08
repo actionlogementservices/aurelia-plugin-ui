@@ -59,7 +59,7 @@ Hides the dropdown.
 
 ---
 
-### `selectItem(item, notify)`
+### `selectItem(item, notify, keepValue)`
 
 ![modifier: public](images/badges/modifier-public.png)
 
@@ -69,10 +69,11 @@ Parameters | Type | Description
 --- | --- | ---
 __item__ | `T` | *item clicked or selected*
 __notify__ | `boolean` | *should we dispatch custom element events?*
+__keepValue__ | `boolean` | *should we keep the current selected value?*
 
 ---
 
-### `synchronizeSelection(item)`
+### `synchronizeSelection(item, keepValue)`
 
 ![modifier: public](images/badges/modifier-public.png)
 
@@ -81,6 +82,7 @@ Synchronizes custom element selection.
 Parameters | Type | Description
 --- | --- | ---
 __item__ | `T` | *item to select*
+__keepValue__ | `boolean` | *should we keep the current selected value?*
 
 ---
 
@@ -102,16 +104,16 @@ Required to participate in aurelia validation system.
 
 ---
 
-### `manageKey(keyCode) ► boolean`
+### `manageKey(event) ► boolean`
 
 ![modifier: public](images/badges/modifier-public.png)
 
-Defines the logic triggered when user uses keyboard.
+Defines the logic triggered when user uses keyboard (WAI-ARIA combobox keys, see &#x60;handleComboboxKey&#x60;).
 
 Parameters | Type | Description
 --- | --- | ---
-__keyCode__ | `string` | *key code*
-__*return*__ | `boolean` | *true*
+__event__ | `KeyboardEvent` | *keydown event of the input*
+__*return*__ | `boolean` | *true to let the browser handle the key*
 
 ---
 
@@ -255,7 +257,6 @@ __noResultText__ | `string` | *Text corresponding to &#x27;no result&#x27;. @typ
 __clearSelectionText__ | `string` | *Text corresponding to &#x27;clear the selection&#x27;. @type {string}*
 __filteredItems__ | `T[]` | *List of items filtered by the user input. @type {T[]}*
 __uniqueId__ | `string` | *Unique id to identify the custom element instance. @type {string}*
-__ignoringReset__ | `Boolean` | *Prevents the input field to be reset when click outside dropdown? @type {Boolean}*
 __filteredItemsCount__ | `number` | *Count of items.*
 ___keyCode__ | `string` | *The last key code used. @type {string}*
 ___container__ | `HTMLTemplateElement` | *Html container of the custom element. @type {HTMLTemplateElement}*

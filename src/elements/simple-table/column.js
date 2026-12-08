@@ -22,7 +22,8 @@ import {
  * Creates the cell and header template instructions.
  * A `<template replace-part="header">` child, if present, defines the header content (allowing
  * arbitrary html/bindings, e.g. an icon with a bootstrap tooltip). Any other remaining content
- * defines the cell template, as before.
+ * defines the cell template, as before. The column is then emptied: its hidden content would be compiled and bound
+ * outside of any row (no `item`), its tooltips included.
  * @param {ViewCompiler} _compile unused
  * @param {ViewResources} _resources unused
  * @param {HTMLElement} element the column inner element that defines the header and cell templates
@@ -39,6 +40,7 @@ function retrieveTemplates(_compile, _resources, element, instruction) {
   if (cellTemplate !== '') {
     instruction.template = new InlineViewStrategy(`<template>${cellTemplate}</template>`);
   }
+  element.innerHTML = '';
   return true;
 }
 
@@ -62,7 +64,10 @@ export class Column {
   @bindable({ defaultBindingMode: bindingMode.toView })
   sortable = false;
 
-  /** Sorting order of the column. @type {undefined | 'asc' | 'desc'} */
+  /**
+   * Sorting order of the column: the initial sort of the table when set, then the `sort` of the table.
+   * @type {undefined | 'asc' | 'desc'}
+   */
   @bindable({ defaultBindingMode: bindingMode.toView })
   sortOrder;
 
@@ -88,14 +93,15 @@ export class Column {
   }
 
   /**
-   * Defines the logic triggered when the custom element is added to the DOM.
+   * Sort order of the column for the screen readers (`aria-sort` of its header), none when the column is not sorted.
+   * @returns {'ascending' | 'descending' | undefined} aria-sort value
    */
-  attached() {}
-
-  /**
-   * Defines the logic triggered when the custom element is removed from the DOM.
-   */
-  detached() {}
+  @computedFrom('sortOrder')
+  get ariaSort() {
+    /** @type {Record<string, 'ascending' | 'descending'>} */
+    const values = { asc: 'ascending', desc: 'descending' };
+    return values[this.sortOrder];
+  }
 
   /**
    * Icon representing the sort order.
@@ -104,13 +110,13 @@ export class Column {
   @computedFrom('sortOrder')
   get sortIcon() {
     if (this.sortOrder === 'asc' && this.sortType === 'text')
-      return 'sort-alpha-up align-middle text-secondary fs-6';
+      return 'sort-alpha-up align-middle text-primary fs-6';
     if (this.sortOrder === 'desc' && this.sortType === 'text')
-      return 'sort-alpha-down-alt align-middle text-secondary fs-6';
+      return 'sort-alpha-down-alt align-middle text-primary fs-6';
     if (this.sortOrder === 'asc' && this.sortType === 'numeric')
-      return 'sort-numeric-up align-middle text-secondary fs-6';
+      return 'sort-numeric-up align-middle text-primary fs-6';
     if (this.sortOrder === 'desc' && this.sortType === 'numeric')
-      return 'sort-numeric-down-alt align-middle text-secondary fs-6';
-    return 'sort-up-alt align-middle text-light fs-6';
+      return 'sort-numeric-down-alt align-middle text-primary fs-6';
+    return 'sort-up-alt align-middle text-body-secondary fs-6';
   }
 }

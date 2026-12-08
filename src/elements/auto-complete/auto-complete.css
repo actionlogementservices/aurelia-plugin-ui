@@ -40,14 +40,20 @@ auto-complete.form-control.is-invalid input.form-control,
 address-auto-complete.form-control.is-invalid input.form-control {
   background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='#dc3545' class='bi bi-exclamation-triangle-fill' viewBox='0 0 16 16'><path d='M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z'/></svg>");
 }
-badges-auto-complete.form-control:focus-within,
-auto-complete.form-control:focus-within,
-address-auto-complete.form-control:focus-within {
-  border-color: #86b7fe;
+/* als-field marks the inner input as invalid, the border belongs to the host */
+auto-complete.form-control:has(> input.is-invalid) {
+  border-color: var(--bs-form-invalid-border-color);
+}
+/* the visible box is the host, with the focus ring of the theme; the borderless inner input gets no ring of its own */
+badges-auto-complete.form-control:has(input[role='combobox']:focus:not([aria-activedescendant])),
+auto-complete.form-control:has(input[role='combobox']:focus:not([aria-activedescendant])),
+address-auto-complete.form-control:has(input[role='combobox']:focus:not([aria-activedescendant])) {
+  outline: 2px solid var(--bs-focus-ring-color);
+  outline-offset: 2px;
+}
+badges-auto-complete.form-control input.form-control:focus,
+auto-complete.form-control input.form-control:focus {
   outline: 0;
-  box-shadow:
-    var(--bs-box-shadow-inset),
-    0 0 0 0.25rem rgba(13, 110, 253, 0.25);
 }
 badges-auto-complete.form-control input.form-control,
 auto-complete.form-control input.form-control,
@@ -76,4 +82,18 @@ badges-auto-complete div.badges-container {
   padding-right: 0.75rem;
   padding-top: 0.375rem;
   max-height: 300px;
+}
+
+/* the active option of the listbox (aria-activedescendant, see core/combobox) shows the focus while the keyboard focus
+   stays on the input: it gets the only ring, the field drops its own */
+.dropdown-item.active-option {
+  outline: 2px solid var(--bs-focus-ring-color);
+  outline-offset: -2px;
+}
+/* the button removing a badge: a 24px target and a white ring on the red badge (WCAG 2.5.8, 1.4.11); not a .btn-close,
+   whose white variant inverts the ring with a css filter */
+.badges-container .btn {
+  --bs-focus-ring-color: var(--bs-white);
+  width: 1.5rem;
+  height: 1.5rem;
 }

@@ -8,6 +8,34 @@ Defines common functions.
 
 ## Functions
 
+### `toCalendarDate(date) ► string`
+
+![modifier: public](images/badges/modifier-public.png) ![modifier: static](images/badges/modifier-static.png)
+
+Converts a date into a calendar date &#x60;YYYY-MM-DD&#x60;: the day of the date in the local time, without time nor time
+zone. The dates of the datepickers and of the &#x60;dateFormat&#x60; value converter use this format.
+
+Parameters | Type | Description
+--- | --- | ---
+__date__ | `Date` | *date*
+__*return*__ | `string` | *calendar date, e.g. &#x60;2026-11-25&#x60;*
+
+---
+
+### `parseCalendarDate(value) ► Date`
+
+![modifier: public](images/badges/modifier-public.png) ![modifier: static](images/badges/modifier-static.png)
+
+Parses a calendar date &#x60;YYYY-MM-DD&#x60; into the local midnight of this day, whatever the time zone. A date time (ISO
+string with a time, or &#x60;Date&#x60;) is also accepted, its day being the one of the local time.
+
+Parameters | Type | Description
+--- | --- | ---
+__value__ | `string` | *calendar date, date time or date*
+__*return*__ | `Date` | *local midnight of the day, undefined for an empty or invalid value*
+
+---
+
 ### `preventEventPropagation(event)`
 
 ![modifier: public](images/badges/modifier-public.png) ![modifier: static](images/badges/modifier-static.png)
@@ -20,26 +48,60 @@ __event__ | `Event` | *event*
 
 ---
 
-## Constants
-
-### `wait`
+### `cleanInputMask(value) ► number`
 
 ![modifier: public](images/badges/modifier-public.png) ![modifier: static](images/badges/modifier-static.png)
 
-Waits for the specify delay.
+Removes the input mask from a value of the html view.
 
 Parameters | Type | Description
 --- | --- | ---
-__delay__ | `number` | *delay in milliseconds*
-__*return*__ | `Promise.<void>` | *promise resolved after the delay*
-
-#### Value
-
-```javascript
-delay => new Promise(resolve => setTimeout(resolve, delay))
-```
+__value__ | `string` | *value from html view including the mask*
+__*return*__ | `number` | *number or undefined in case of failure*
 
 ---
+
+### `sanitizeHtml(html) ► string`
+
+![modifier: public](images/badges/modifier-public.png) ![modifier: static](images/badges/modifier-static.png)
+
+Sanitizes an html fragment against XSS: only the formatting tags (b, strong, i, em, br, p, ul, ol, li) are kept,
+without any attribute; the other elements are replaced by their content and the comments are removed. The fragment
+is parsed in an inert template, where no script runs and no resource loads.
+
+Parameters | Type | Description
+--- | --- | ---
+__html__ | `string` | *html fragment, e.g. a message mixing text and formatting*
+__*return*__ | `string` | *sanitized html*
+
+---
+
+### `padDatePart(value) ► string`
+
+![modifier: private](images/badges/modifier-private.png)
+
+Pads a day or a month on two digits.
+
+Parameters | Type | Description
+--- | --- | ---
+__value__ | `number` | *day or month*
+__*return*__ | `string` | *padded value*
+
+---
+
+### `sanitizeNode(node)`
+
+![modifier: private](images/badges/modifier-private.png)
+
+Removes the attributes, the comments and the elements other than the formatting tags from a node, keeping the text.
+
+Parameters | Type | Description
+--- | --- | ---
+__node__ | `Node` | *node to clean*
+
+---
+
+## Constants
 
 ### `isNil`
 
@@ -105,71 +167,6 @@ __*return*__ | `string` | *unique identifier*
 
 ---
 
-### `isString`
-
-![modifier: public](images/badges/modifier-public.png) ![modifier: static](images/badges/modifier-static.png)
-
-Checks if the provided value is a string?
-
-Parameters | Type | Description
---- | --- | ---
-__value__ | `any` | *value to check*
-__*return*__ | `boolean` | *true if the specified value is a string, false otherwise*
-
-#### Value
-
-```javascript
-value => typeof value === 'string' || value instanceof String
-```
-
----
-
-### `isDate`
-
-![modifier: public](images/badges/modifier-public.png) ![modifier: static](images/badges/modifier-static.png)
-
-Checks if the provided value is a date?
-
-Parameters | Type | Description
---- | --- | ---
-__value__ | `any` | *value to check*
-__*return*__ | `boolean` | *true if the specified value is a date, false otherwise*
-
-#### Value
-
-```javascript
-value => value instanceof Date
-```
-
----
-
-### `isValidDateTimeISOString`
-
-![modifier: public](images/badges/modifier-public.png) ![modifier: static](images/badges/modifier-static.png)
-
-Checks if the provided value is a date time ISO string?
-
-Parameters | Type | Description
---- | --- | ---
-__value__ | `string` | *value to check*
-__*return*__ | `boolean` | *true if the specified value is a date ISO string, false otherwise*
-
-#### Value
-
-```javascript
-value => {
-  if (!isString(value)) return false;
-  const dateParsed = new Date(Date.parse(value));
-  return (
-    // @ts-ignore
-    !isNaN(dateParsed) &&
-    dateParsed.toISOString().slice(0, maxCommonLength) === value.slice(0, maxCommonLength)
-  );
-}
-```
-
----
-
 ### `dateFormat`
 
 ![modifier: public](images/badges/modifier-public.png) ![modifier: static](images/badges/modifier-static.png)
@@ -218,14 +215,28 @@ __*return*__ | `{valid: boolean, date?: Date}` | *indicates if the date is valid
 (value, format = 'YYYY-MM-DD') => {
   const options = dateFormat[format];
   if (isNilOrEmpty(value)) return { valid: false };
-  const match = value.slice(0, 10).match(options.regexp);
+  const match = options.regexp.exec(value.slice(0, 10));
   if (!match) return { valid: false };
-  const day = parseInt(match[options.matches.day], 10);
-  const month = parseInt(match[options.matches.month], 10) - 1; // Months are zero-based in JavaScript Date
-  const year = parseInt(match[options.matches.year], 10);
+  const day = Number.parseInt(match[options.matches.day], 10);
+  const month = Number.parseInt(match[options.matches.month], 10) - 1; // Months are zero-based in JavaScript Date
+  const year = Number.parseInt(match[options.matches.year], 10);
   const date = new Date(year, month, day);
   return { valid: date.getFullYear() === year && date.getMonth() === month && date.getDate() === day, date };
 }
+```
+
+---
+
+### `allowedHtmlTags`
+
+![modifier: private](images/badges/modifier-private.png)
+
+Formatting tags kept by sanitizeHtml, without their attributes.
+
+#### Value
+
+```javascript
+new Set(['B', 'STRONG', 'I', 'EM', 'BR', 'P', 'UL', 'OL', 'LI'])
 ```
 
 ---
