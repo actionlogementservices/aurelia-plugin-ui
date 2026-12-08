@@ -337,6 +337,7 @@ export class LoginPage {
 ### `als-footer`
 
 Action Logement footer, with the logo, a list of links, the accessibility conformity link and the social media links.
+On hover and keyboard focus, the links and the slogan are underlined and the logo grows.
 
 ```html
 <als-footer links.bind="footerLinks"></als-footer>
