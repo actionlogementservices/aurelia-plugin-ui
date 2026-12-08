@@ -397,10 +397,10 @@ expands the menu with the sub menu open. The menu and its sub menus open and clo
 collapse), none when the user asks for reduced motion.
 
 ```html
-<div class="d-flex flex-column min-vh-100">
-  <header class="sticky-top">…</header>
+<div class="d-flex flex-column min-vh-100" style="--als-side-menu-top: 5rem">
+  <header class="sticky-top" style="height: var(--als-side-menu-top)">…</header>
   <div class="d-flex flex-grow-1">
-    <als-side-menu items.bind="menuItems" style="--als-side-menu-top: 4.5rem"></als-side-menu>
+    <als-side-menu items.bind="menuItems"></als-side-menu>
     <div class="flex-grow-1 d-flex flex-column">
       <main class="flex-grow-1">…</main>
       <als-footer type="compact" links.bind="footerLinks" style="--als-footer-padding-start: 2rem"></als-footer>
@@ -449,7 +449,9 @@ A `click` function may be asynchronous (e.g. check the data of the page, or open
 
 The menu is `16rem` wide, `76px` collapsed (`--als-cookie-space`, the width of the cookie consent button), and ends
 with the same space so that its last items scroll clear of that button. Its top, `0` by default, is set with the
-`--als-side-menu-top` CSS variable, e.g. the height of a sticky header.
+`--als-side-menu-top` CSS variable, e.g. the height of a sticky header. Set it on a parent of both and give it as the
+height of the header, rather than measuring the header: its height follows its content (padding, border, a two-line
+user menu), and a smaller value slides the top of the menu under it.
 
 The footer goes in the content column, at the bottom of the content, beside the menu. The cookie consent button then
 sits over the menu: the footer needs no space for it on its left, which `--als-footer-padding-start` set on the footer

@@ -1,9 +1,11 @@
 <template>
   <require from="resources/assets/icons/als-logo.html"></require>
 
-  <div class="d-flex flex-column min-vh-100">
+  <!-- one height for the sticky header and the top of the side menu below it (padding and border included) -->
+  <div class="d-flex flex-column min-vh-100" style="--als-side-menu-top: 5rem">
     <header
-      class="sticky-top bg-body d-flex justify-content-between align-items-center px-4 py-2 border-bottom shadow-sm">
+      class="sticky-top bg-body d-flex justify-content-between align-items-center px-4 py-2 border-bottom shadow-sm"
+      style="height: var(--als-side-menu-top)">
       <a route-href="route: home" class="d-flex align-items-center gap-2 text-decoration-none fw-semibold">
         <als-logo></als-logo>
         Demo application
@@ -12,8 +14,7 @@
     </header>
 
     <div class="d-flex flex-grow-1">
-      <!-- below the sticky header -->
-      <als-side-menu items.bind="sideMenuItems" style="--als-side-menu-top: 4.5rem"></als-side-menu>
+      <als-side-menu items.bind="sideMenuItems"></als-side-menu>
       <!-- the content, then the footer, beside the menu -->
       <div class="flex-grow-1 d-flex flex-column">
         <div class="flex-grow-1 py-4 px-4">
