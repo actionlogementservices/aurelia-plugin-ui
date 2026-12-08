@@ -7,6 +7,7 @@ import { generateUniqueId } from '../../core/functions';
  * Implements the **`als-dropdown` custom element** that instantiates a generic bootstrap dropdown.
  * Any content placed inside the element is projected into the dropdown menu, and content placed inside
  * a `[slot="toggle"]` element is projected into the toggle button, letting the caller fully control the markup.
+ * The menu fades and slides in and out, none when the user asks for reduced motion.
  * @category dropdown
  */
 @useView('./als-dropdown.html')
@@ -63,8 +64,20 @@ export class AlsDropdown {
   /** Bound handler used to track the dropdown open state. @type {() => void} */ _handleShow = () => {
     this.expanded = true;
   };
-  /** Bound handler used to track the dropdown closed state. @type {() => void} */ _handleHide = () => {
+  /** Inline style and `data-bs-popper` of the menu, saved when it closes. @type {{ style: string, popper?: string }} */
+  _closingPosition;
+  /**
+   * Bound handler used to track the dropdown closed state, saving the position of the menu (see `_handleHidden`).
+   * @type {() => void}
+   */
+  _handleHide = () => {
     this.expanded = false;
+    this._closingPosition = { style: this._menu.style.cssText, popper: this._menu.dataset.bsPopper };
+  };
+  /** Bound handler restoring the position removed by Popper, so that the closed menu fades out in place. @type {() => void} */
+  _handleHidden = () => {
+    this._menu.style.cssText = this._closingPosition.style;
+    if (this._closingPosition.popper) this._menu.dataset.bsPopper = this._closingPosition.popper;
   };
   /**
    * Keydown listener of the window, in the capture phase: it runs before bootstrap's one, which listens to the
@@ -113,6 +126,7 @@ export class AlsDropdown {
     this._dropdown = Dropdown.getOrCreateInstance(this._toggle, { autoClose: this.autoClose });
     this._toggle.addEventListener('show.bs.dropdown', this._handleShow);
     this._toggle.addEventListener('hide.bs.dropdown', this._handleHide);
+    this._toggle.addEventListener('hidden.bs.dropdown', this._handleHidden);
     this._container.ownerDocument.defaultView.addEventListener('keydown', this._handleKeydown, true);
   }
 
@@ -171,6 +185,7 @@ export class AlsDropdown {
     this._container.ownerDocument.defaultView.removeEventListener('keydown', this._handleKeydown, true);
     this._toggle.removeEventListener('show.bs.dropdown', this._handleShow);
     this._toggle.removeEventListener('hide.bs.dropdown', this._handleHide);
+    this._toggle.removeEventListener('hidden.bs.dropdown', this._handleHidden);
     this._dropdown?.dispose();
   }
 

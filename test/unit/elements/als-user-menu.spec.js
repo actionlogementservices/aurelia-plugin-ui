@@ -97,4 +97,17 @@ describe('als-user-menu', () => {
     press(action, 'Home');
     expect(document.activeElement).toBe(link);
   });
+
+  test('the closed menu keeps its position, to fade out in place', async () => {
+    const menu = document.querySelector('.dropdown-menu');
+    press(document.querySelector('.als-user-menu-toggle'), 'ArrowDown');
+    await flush();
+    const position = menu.style.cssText;
+    expect(position).not.toBe('');
+
+    press(document.activeElement, 'Escape');
+    await flush();
+    expect(menu.classList).not.toContain('show');
+    expect(menu.style.cssText).toBe(position);
+  });
 });
