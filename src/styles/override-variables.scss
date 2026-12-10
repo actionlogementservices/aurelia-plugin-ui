@@ -108,6 +108,9 @@ $accordion-icon-active-color: $primary !default;
 
 // Dropdown
 $dropdown-padding-y: 0.25rem !default;
+// hover of the items (menus, options of the selects): the hover background of the theme, as the tertiary buttons, the
+// accordion and the side menu (the bootstrap one, $gray-100, can hardly be told apart from the white menu)
+$dropdown-link-hover-bg: $neutral-100 !default;
 $dropdown-divider-margin-y: 0.25rem !default;
 
 $vr-border-width: 2px !default;

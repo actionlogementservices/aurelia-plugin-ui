@@ -21,7 +21,7 @@ function click(target) {
  * @param {string} key key name
  */
 function press(target, key) {
-  target.dispatchEvent(new window.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+  target.dispatchEvent(new globalThis.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
 }
 
 describe('als-user-menu', () => {
@@ -62,6 +62,12 @@ describe('als-user-menu', () => {
     expect(link.textContent.trim()).toBe('Mes informations');
     expect(link.querySelector('i').classList).toContain('bi-person');
     expect(action.querySelector('i')).toBeNull();
+    // the look of the als-dropdown items
+    expect(link.classList).toContain('als-dropdown-item');
+    expect(action.classList).toContain('als-dropdown-item');
+    // wrapped by als-dropdown in the <li class="dropdown-item"> its style relies on
+    expect(link.parentElement.matches('li.dropdown-item')).toBe(true);
+    expect(action.parentElement.matches('li.dropdown-item')).toBe(true);
   });
 
   test('a link item navigates, an action item is a button calling click', () => {

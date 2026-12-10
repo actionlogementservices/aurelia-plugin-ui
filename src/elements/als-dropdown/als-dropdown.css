@@ -26,3 +26,68 @@ als-dropdown .dropdown-menu {
     transition: none;
   }
 }
+
+/* an item of the menu (link or button, wrapped in the <li class="dropdown-item">): an icon and a label, as wide as the
+   menu; its colors come from --als-dropdown-item-color (primary by default) and --als-dropdown-item-hover-color (the
+   same by default), set by the app on the menu or above it */
+als-dropdown .dropdown-item:has(> .als-dropdown-item) {
+  /* the item fills the <li>, a pressed item keeps the hover background instead of the primary one */
+  --bs-dropdown-link-active-bg: var(--bs-dropdown-link-hover-bg);
+  padding: 0;
+}
+
+/* a disabled item gets no hover background (nor the pressed one, which follows it) */
+als-dropdown .dropdown-item:has(> .als-dropdown-item:disabled) {
+  --bs-dropdown-link-hover-bg: transparent;
+}
+
+.als-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  /* an action is a button looking like the link items */
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: start;
+  padding: 0.5rem 1rem;
+  color: var(--als-dropdown-item-color, var(--als-blue));
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+
+  > i {
+    font-size: 1rem;
+    transition: transform 0.2s ease-in-out;
+  }
+
+  /* hover (background of the <li>, see $dropdown-link-hover-bg) and keyboard focus: the same background, a darker
+     text if the app sets one, and the icon moving forward */
+  &:is(:hover, :focus-visible):not(:disabled) {
+    color: var(--als-dropdown-item-hover-color, var(--als-dropdown-item-color, var(--als-blue)));
+
+    > i {
+      transform: translateX(3px);
+    }
+  }
+
+  /* the disabled color of the bootstrap dropdown items */
+  &:disabled {
+    color: var(--bs-dropdown-link-disabled-color);
+  }
+
+  /* the ring of the theme, inside the menu */
+  &:focus-visible {
+    outline: 2px solid var(--bs-focus-ring-color);
+    outline-offset: -2px;
+    background-color: var(--bs-dropdown-link-hover-bg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    > i {
+      transition: none;
+    }
+  }
+}

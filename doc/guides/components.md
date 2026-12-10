@@ -365,8 +365,9 @@ elsewhere, over an [`als-side-menu`](#als-side-menu).
 ### `als-user-menu`
 
 User initials in an avatar, opening a menu of account actions. Each item is a link when `href` is set, otherwise a
-button calling its `click` function (activated by `Enter` and `Space`). The keyboard and the animation are the ones of
-[`als-dropdown`](#als-dropdown).
+button calling its `click` function (activated by `Enter` and `Space`). The keyboard, the animation and the look of the
+items (`als-dropdown-item`) are the ones of [`als-dropdown`](#als-dropdown). The avatar and the items take the color
+of `--als-user-menu-color` (`var(--als-blue)` by default), the items `--als-dropdown-item-hover-color` on hover.
 
 ```html
 <als-user-menu initials="UA" items.bind="userMenuItems"></als-user-menu>
@@ -524,6 +525,28 @@ room below.
   <li><button type="button" class="dropdown-item" click.trigger="print()">Imprimer</button></li>
 </als-dropdown>
 ```
+
+For a menu of icons and labels, like the one of `als-user-menu`, give the projected links and buttons the
+`als-dropdown-item` class: each one fills its `<li>`, in semibold, with its icon (an `<i>` child) before the label. On
+hover and keyboard focus, the item gets the hover background of the theme (`$neutral-100`, the background of the
+dropdown items), its text the hover color and its icon moves forward (none when the user asks for reduced motion). A
+disabled button takes the disabled color of the dropdown items, with no hover feedback.
+
+```html
+<als-dropdown label="Mon suivi" menu-class="dropdown-menu-end suivi">
+  <a class="als-dropdown-item" href="#/plans"><i class="bi bi-briefcase" aria-hidden="true"></i>Mes plans</a>
+  <button type="button" class="als-dropdown-item" click.trigger="print()">
+    <i class="bi bi-printer" aria-hidden="true"></i>Imprimer
+  </button>
+</als-dropdown>
+```
+
+| CSS variable | Role | Default value |
+|---|---|---|
+| `--als-dropdown-item-color` | Color of the text and the icon of the items | `var(--als-blue)` |
+| `--als-dropdown-item-hover-color` | Their color on hover and keyboard focus | `--als-dropdown-item-color` |
+
+Set them on the menu (`menu-class`) or one of its ancestors, e.g. `.suivi { --als-dropdown-item-color: var(--bs-neutral-900); }`.
 
 | Attribute | Role | Possible values | Default value |
 |---|---|---|---|
