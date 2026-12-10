@@ -1,12 +1,14 @@
 als-user-menu {
   --als-user-menu-color: var(--als-blue);
 
-  /* reset the form-select / dropdown-toggle look inherited from als-dropdown */
+  /* reset the form-select / dropdown-toggle look inherited from als-dropdown, including the inset shadow of the
+     fields when the app enables the bootstrap shadows ($enable-shadows) */
   .als-user-menu-toggle {
     width: auto;
     padding: 0.25rem 0.5rem;
     border: 0;
     background: none;
+    box-shadow: none;
     color: var(--als-user-menu-color);
     font-size: 0.75rem;
     font-weight: 600;
@@ -15,8 +17,10 @@ als-user-menu {
       display: none;
     }
 
+    /* the focus ring of the theme (.dropdown-toggle:focus) on keyboard focus only, not after a click */
     &:focus {
       box-shadow: none;
+      outline: 0;
     }
 
     &:focus-visible {
