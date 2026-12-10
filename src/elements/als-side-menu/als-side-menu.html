@@ -24,7 +24,7 @@
           type="button"
           id.bind="item.id & attr"
           class="nav-link"
-          title.bind="collapsed ? item.label : null"
+          title.bind="collapsed ? item.label : null & attr"
           aria-expanded="${item.expanded && !collapsed ? 'true' : 'false'}"
           aria-controls="${id}-${$index}"
           click.trigger="toggle(item)">
@@ -40,7 +40,7 @@
           id.bind="item.id & attr"
           class="nav-link ${item.active ? 'active' : ''}"
           href.bind="item.href"
-          title.bind="collapsed ? item.label : null"
+          title.bind="collapsed ? item.label : null & attr"
           aria-current.bind="item.active ? 'page' : null">
           <i if.bind="item.icon" class.bind="item.icon" aria-hidden="true"></i>
           <span if.bind="collapsed && !item.icon" class="als-side-menu-initial" aria-hidden="true">
@@ -53,7 +53,7 @@
           type="button"
           id.bind="item.id & attr"
           class="nav-link ${item.active ? 'active' : ''}"
-          title.bind="collapsed ? item.label : null"
+          title.bind="collapsed ? item.label : null & attr"
           aria-current.bind="item.active ? 'page' : null"
           click.trigger="item.click()">
           <i if.bind="item.icon" class.bind="item.icon" aria-hidden="true"></i>
