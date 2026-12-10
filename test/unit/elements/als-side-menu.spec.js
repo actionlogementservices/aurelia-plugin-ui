@@ -48,6 +48,8 @@ describe('als-side-menu', () => {
     expect(action.tagName).toBe('BUTTON');
     expect(action.hasAttribute('aria-current')).toBe(false);
     expect(action.hasAttribute('id')).toBe(false);
+    // expanded: the label is visible, no tooltip (and no "null" one)
+    expect(items().some(item => item.hasAttribute('title'))).toBe(false);
 
     action.click();
     expect(contact).toHaveBeenCalledTimes(1);

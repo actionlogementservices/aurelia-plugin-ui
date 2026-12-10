@@ -93,12 +93,16 @@ describe('als-multi-select', () => {
     const toggle = document.querySelector('.dropdown-toggle');
     expect(document.querySelector('label').getAttribute('for')).toBe(toggle.id);
     expect(toggle.textContent.trim()).toBe('Sélectionner');
+    const text = document.querySelector('.multi-select-toggle-text');
+    // nothing selected: no tooltip (and no "null" one)
+    expect(text.hasAttribute('title')).toBe(false);
 
     const [all, first, second] = document.querySelectorAll('.form-check-input');
     check(second);
     await flush();
     expect(model.years).toEqual([2026]);
     expect(toggle.textContent.trim()).toBe('Année 2026');
+    expect(text.getAttribute('title')).toBe('Année 2026');
     expect(all.indeterminate).toBe(true);
 
     check(all);
@@ -109,6 +113,7 @@ describe('als-multi-select', () => {
     check(all);
     await flush();
     expect(model.years).toEqual([]);
+    expect(text.hasAttribute('title')).toBe(false);
   });
 
   test('renders the validation error on the toggle button', async () => {

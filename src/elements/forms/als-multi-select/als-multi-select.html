@@ -12,7 +12,7 @@
         slot="toggle"
         id="${uniqueId}-text"
         class="multi-select-toggle-text"
-        title.bind="selectedLabelsText || null">
+        title.bind="selectedLabelsText || null & attr">
         ${selectedLabelsText || placeholder}
       </span>
       <div if.bind="items.length > 0" class="form-check">
