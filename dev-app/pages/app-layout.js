@@ -56,7 +56,7 @@ export class AppLayout {
   ];
 
   footerLinks = [
-    { text: 'Mentions légales', url: 'https://example.com/mentions-legales' },
+    { text: 'Mentions légales', url: 'https://example.com/mentions-legales', target: '_self', rel: 'opener'},
     { text: 'Politique des cookies', url: 'https://example.com/cookies' },
     { text: "Conditions générales d'utilisation", url: 'https://example.com/cgu' },
     { text: 'Qui sommes-nous ?', url: 'https://example.com/qui-sommes-nous' }

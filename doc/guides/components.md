@@ -347,7 +347,7 @@ The attributes are read once (`one-time` binding):
 
 | Attribute | Role | Possible values | Default value |
 |---|---|---|---|
-| `links` | Links of the footer, in the order of the array, before the accessibility link which always comes last | Array of `{ text, url }` | `[]` |
+| `links` | Links of the footer, in the order of the array, before the accessibility link which always comes last | Array of `{ text, url, target, rel }` | `[]` |
 | `type` | Footer variant: `default` shows the social media links and the links with the copyright in a second band, `compact` the links on a single line next to the logo in a single band | `default` or `compact` | `default` |
 | `logo-url` | URL of the logo link | Any URL | `https://www.actionlogement.fr/entreprise` |
 | `accessibility-text` | Text of the accessibility conformity link | Any string | `Accessibilité : non conforme` |
