@@ -60,8 +60,8 @@
         <template repeat.for="link of links">
           <a
             href.bind="link.url"
-            target="_blank"
-            rel="noopener noreferrer"
+            target.bind="link.target ? link.target : '_blank'"
+            rel.bind="link.rel ? link.rel : 'noopener noreferrer'"
             aria-label.bind="getExternalLinkLabel(link.text)"
             title.bind="getExternalLinkLabel(link.text)">
             ${link.text}

@@ -22,7 +22,7 @@ export class AlsFooter {
   @bindable({ defaultBindingMode: bindingMode.oneTime })
   accessibilityUrl = 'https://www.actionlogement.fr/schema-pluriannuel-accessibilite-numerique';
 
-  /** Links displayed in the footer. @type {Array<{ text: string, url: string }>} */
+  /** Links displayed in the footer. @type {Array<{ text: string, url: string, target: string, rel: string }>} */
   @bindable({ defaultBindingMode: bindingMode.oneTime })
   links = [];
 
